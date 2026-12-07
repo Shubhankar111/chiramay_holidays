@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chiramay Holidays — Explore The World, One Journey At A Time</title>
+  <meta name="description" content="Chiramay Holidays — Modern domestic & international travel booking platform. Discover curated holiday packages, destinations, and personalized itineraries." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Arial', 'sans-serif'],
+            serifLogo: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            brandSky: '#0284C7',
+            brandSkyLight: '#E0F2FE',
+            brandSkyDark: '#0369A1',
+            brandOrange: '#F97316',
+            brandOrangeDark: '#EA580C',
+            surfaceBg: '#F8FAFC',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surfaceBg text-slate-900 font-sans antialiased selection:bg-brandOrange selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast5" class="fixed bottom-24 right-5 z-[70] hidden max-w-sm bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 text-xs sm:text-sm font-semibold">
+    <i class="fa-solid fa-circle-check text-brandOrange text-base"></i>
+    <span id="toast5-msg">Action completed</span>
+  </div>
+
+  <!-- Top Utility Bar -->
+  <div class="bg-brandSkyDark text-white text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span><i class="fa-solid fa-headset text-brandOrange mr-1.5"></i> 24/7 Support: +91 98220 00000</span>
+        <span class="hidden md:inline text-sky-200">• Domestic &amp; International Holiday Specialists</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="openSheetModal5()" id="sheet-status-btn" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 px-3 py-1 rounded-full font-bold transition cursor-pointer">
+          <span id="sheet-dot5" class="w-2 h-2 rounded-full bg-amber-300"></span>
+          <span>Google Sheets DB</span>
+        </button>
+        <a href="admin-dashboard.html" class="inline-flex items-center gap-1.5 bg-brandOrange hover:bg-brandOrangeDark px-3 py-1 rounded-full font-bold transition">
+          <i class="fa-solid fa-shield-halved"></i> Admin Dashboard
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#top" onclick="switchView5('home', event)" class="flex items-center gap-2.5 shrink-0">
+        <svg viewBox="0 0 245 78" class="h-13 sm:h-15 w-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chiramay Holidays Logo">
+          <circle cx="38" cy="39" r="31" fill="none" stroke="#F97316" stroke-width="5" stroke-dasharray="16 5 12 6 18 5"/>
+          <circle cx="38" cy="39" r="27" fill="none" stroke="#F59E0B" stroke-width="3" stroke-dasharray="10 8 14 7"/>
+          <circle cx="38" cy="39" r="34" fill="none" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="8 11 12 9"/>
+          <polygon points="36,12 38,3 40,12 42,18 34,18" fill="#EA580C"/>
+          <circle cx="38" cy="39" r="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+          <g fill="#0F172A">
+            <rect x="30" y="51.5" width="16" height="2" rx="0.5"/>
+            <path d="M35 38.5 L34 49.8 L37.2 49.8 L38 43 L38.8 49.8 L42 49.8 L41 38.5 Z"/>
+            <path d="M34 27.5 L42 27.5 L43 39 L33 39 Z"/>
+            <circle cx="38" cy="24" r="2.8"/>
+          </g>
+          <path d="M58 26 Q98 6 126 34" fill="none" stroke="#0284C7" stroke-width="2.6" stroke-dasharray="4 4" stroke-linecap="round"/>
+          <g transform="translate(86, 12) rotate(-18)" fill="#0284C7">
+            <path d="M18 4 L12 4 L6 0 L3 0 L6 4 L1 4 L0 2 L-1.5 2 L0 5 L-1.5 8 L0 8 L1 6 L6 6 L3 10 L6 10 L12 6 L18 6 Q20 5 18 4 Z"/>
+          </g>
+          <text x="78" y="39" font-family="Newsreader, Georgia, serif" font-weight="700" font-size="22" letter-spacing="0.5" fill="#0284C7">CHIRAMAY</text>
+          <text x="78" y="62" font-family="Newsreader, Georgia, serif" font-weight="700" font-size="18.5" letter-spacing="2.6" fill="#F97316">HOLIDAYS</text>
+        </svg>
+      </a>
+
+      <!-- Center Navigation -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-bold text-slate-700">
+        <a href="#top" onclick="switchView5('home', event)" class="hover:text-brandSky transition">Home</a>
+        <a href="#destinations5" onclick="switchView5('home', event)" class="hover:text-brandSky transition">Destinations</a>
+        <button type="button" onclick="switchView5('packages')" class="hover:text-brandOrange transition cursor-pointer inline-flex items-center gap-1.5">
+          <span>Packages</span>
+          <span class="bg-brandOrange text-white text-[10px] px-2 py-0.5 rounded-full">All</span>
+        </button>
+        <a href="#why-us5" onclick="switchView5('home', event)" class="hover:text-brandSky transition">About Us</a>
+        <a href="#footer5" onclick="switchView5('home', event)" class="hover:text-brandSky transition">Contact</a>
+      </nav>
+
+      <!-- Auth / User Controls -->
+      <div class="flex items-center gap-2.5">
+        <div id="auth-guest-btns" class="flex items-center gap-2">
+          <button type="button" onclick="openAuth5('login')" class="text-xs sm:text-sm font-bold text-slate-700 hover:text-brandSky px-3.5 py-2.5 rounded-xl border border-slate-200 transition cursor-pointer">
+            Login
+          </button>
+          <button type="button" onclick="openAuth5('signup')" class="text-xs sm:text-sm font-bold bg-brandOrange hover:bg-brandOrangeDark text-white px-4 py-2.5 rounded-xl shadow-xs transition cursor-pointer">
+            Sign Up
+          </button>
+        </div>
+
+        <div id="auth-user-btns" class="hidden items-center gap-2">
+          <button type="button" onclick="switchView5('profile')" class="inline-flex items-center gap-2 bg-brandSkyLight text-brandSkyDark text-xs sm:text-sm font-extrabold px-3.5 py-2 rounded-xl cursor-pointer">
+            <i class="fa-solid fa-user-circle"></i>
+            <span id="nav-user-name">Traveler</span>
+          </button>
+          <button type="button" onclick="logout5()" title="Logout" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 flex items-center justify-center transition cursor-pointer">
+            <i class="fa-solid fa-right-from-bracket text-xs"></i>
+          </button>
+        </div>
+
+        <button id="mob-open5" type="button" aria-label="Open menu" class="lg:hidden w-10 h-10 rounded-xl bg-surfaceBg border border-slate-200 flex items-center justify-center text-slate-800">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mob-bg5" class="fixed inset-0 bg-slate-950/50 z-50 hidden"></div>
+  <aside id="mob-panel5" class="fixed top-0 right-0 h-full w-72 bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 p-6 flex flex-col justify-between">
+    <div class="space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <span class="font-extrabold text-brandSky">CHIRAMAY HOLIDAYS</span>
+        <button id="mob-close5" type="button" class="w-8 h-8 rounded-lg bg-surfaceBg flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="flex flex-col gap-2 text-sm font-bold text-slate-700">
+        <a href="#top" onclick="closeMob5(); switchView5('home', event)" class="py-2.5 px-3 rounded-xl hover:bg-surfaceBg">Home</a>
+        <a href="#destinations5" onclick="closeMob5(); switchView5('home', event)" class="py-2.5 px-3 rounded-xl hover:bg-surfaceBg">Destinations</a>
+        <button type="button" onclick="closeMob5(); switchView5('packages')" class="py-2.5 px-3 rounded-xl bg-orange-50 text-brandOrangeDark text-left flex items-center justify-between">
+          <span>Travel Packages</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+        <button type="button" onclick="closeMob5(); switchView5('profile')" class="py-2.5 px-3 rounded-xl hover:bg-surfaceBg text-left">My Bookings</button>
+        <a href="admin-dashboard.html" class="py-2.5 px-3 rounded-xl bg-brandSkyLight text-brandSkyDark">Admin Dashboard</a>
+      </div>
+    </div>
+    <button type="button" onclick="closeMob5(); openAuth5('login')" class="w-full py-3 rounded-xl bg-brandSky text-white font-bold text-sm">
+      Login / Sign Up
+    </button>
+  </aside>
+
+  <!-- ==================== 1. HOMEPAGE VIEW ==================== -->
+  <div id="view-home5">
+    <!-- Hero Section -->
+    <section id="top" class="relative bg-slate-900 text-white overflow-hidden">
+      <img
+        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=80"
+        onerror="this.src='https://placehold.co/1600x900/0284C7/FFFFFF?text=Chiramay+Holidays'"
+        alt="Scenic Travel Background"
+        class="absolute inset-0 w-full h-full object-cover opacity-50"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-brandSkyDark/65 to-slate-950/50"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 space-y-10">
+        <div class="max-w-3xl space-y-5">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs font-extrabold uppercase tracking-wider text-orange-300">
+            <i class="fa-solid fa-plane-departure"></i> Chiramay Holidays • Trusted Travel Partner
+          </span>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight">
+            Explore The World, <span class="text-brandOrange">One Journey</span> At A Time.
+          </h1>
+          <p class="text-sky-100 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Discover amazing destinations and create unforgettable memories with handpicked domestic &amp; international holiday packages, verified hotels, and 24/7 concierge support.
+          </p>
+        </div>
+
+        <!-- Advanced Travel Search Bar -->
+        <form id="hero-search-form5" class="bg-white text-slate-900 rounded-3xl p-4 sm:p-6 shadow-2xl border border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5 items-end">
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Destination</label>
+            <input id="hs-dest" type="text" placeholder="Gujarat, Kashmir, Bali..." class="w-full px-3.5 py-3 rounded-xl bg-surfaceBg border border-slate-200 text-sm font-semibold focus:outline-hidden focus:border-brandSky" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Departure City</label>
+            <select id="hs-city" class="w-full px-3.5 py-3 rounded-xl bg-surfaceBg border border-slate-200 text-sm font-semibold">
+              <option>Pune</option>
+              <option>Mumbai</option>
+              <option>Ahmedabad</option>
+              <option>Delhi</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Travel Date</label>
+            <input id="hs-date" type="date" class="w-full px-3.5 py-3 rounded-xl bg-surfaceBg border border-slate-200 text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Travellers</label>
+            <select id="hs-pax" class="w-full px-3.5 py-3 rounded-xl bg-surfaceBg border border-slate-200 text-sm font-semibold">
+              <option value="2">2 Travellers</option>
+              <option value="4">4 Travellers (Family)</option>
+              <option value="6">6+ Travellers (Group)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Max Budget</label>
+            <select id="hs-budget" class="w-full px-3.5 py-3 rounded-xl bg-surfaceBg border border-slate-200 text-sm font-semibold">
+              <option value="500000">Any Budget</option>
+              <option value="25000">Under ₹25,000</option>
+              <option value="50000">Under ₹50,000</option>
+              <option value="200000">Under ₹2,00,000</option>
+            </select>
+          </div>
+          <div>
+            <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-extrabold text-sm shadow-lg shadow-brandOrange/30 transition cursor-pointer inline-flex items-center justify-center gap-2">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <span>Search</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Popular Destinations -->
+    <section id="destinations5" class="py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-brandSky">Top Picks</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Popular Destinations</h2>
+          </div>
+          <button type="button" onclick="switchView5('packages')" class="text-sm font-extrabold text-brandOrange hover:text-brandOrangeDark cursor-pointer">
+            Explore All Destinations →
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div onclick="filterByDest5('Gujarat')" class="group relative h-72 rounded-3xl overflow-hidden shadow-md cursor-pointer">
+            <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=700&q=80" alt="Gujarat" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 text-white">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-orange-300">India Heritage</span>
+              <h3 class="text-xl font-extrabold">Statue of Unity</h3>
+              <p class="text-xs text-sky-200 mt-0.5">Starting ₹14,999</p>
+            </div>
+          </div>
+
+          <div onclick="filterByDest5('Kashmir')" class="group relative h-72 rounded-3xl overflow-hidden shadow-md cursor-pointer">
+            <img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=700&q=80" alt="Kashmir" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 text-white">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-orange-300">Paradise on Earth</span>
+              <h3 class="text-xl font-extrabold">Kashmir Valley</h3>
+              <p class="text-xs text-sky-200 mt-0.5">Starting ₹24,500</p>
+            </div>
+          </div>
+
+          <div onclick="filterByDest5('Bali')" class="group relative h-72 rounded-3xl overflow-hidden shadow-md cursor-pointer">
+            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=700&q=80" alt="Bali" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 text-white">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-orange-300">Island Sanctuary</span>
+              <h3 class="text-xl font-extrabold">Bali, Indonesia</h3>
+              <p class="text-xs text-sky-200 mt-0.5">Starting ₹44,999</p>
+            </div>
+          </div>
+
+          <div onclick="filterByDest5('Europe')" class="group relative h-72 rounded-3xl overflow-hidden shadow-md cursor-pointer">
+            <img src="https://images.unsplash.com/photo-1502602898669-a300c0cd0e5d?auto=format&fit=crop&w=700&q=80" alt="Europe" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 text-white">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-orange-300">Grand Escape</span>
+              <h3 class="text-xl font-extrabold">Paris &amp; Swiss Alps</h3>
+              <p class="text-xs text-sky-200 mt-0.5">Starting ₹1,69,000</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Domestic & International Categories -->
+    <section class="pb-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-6">
+        <div onclick="filterByRegion5('Domestic')" class="bg-gradient-to-r from-brandSkyDark to-brandSky text-white rounded-3xl p-8 flex items-center justify-between gap-4 shadow-lg cursor-pointer hover:opacity-95 transition">
+          <div class="space-y-2">
+            <span class="inline-block bg-white/20 text-xs font-bold px-3 py-1 rounded-full">Explore Incredible India</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold">Domestic Holiday Tours</h3>
+            <p class="text-sm text-sky-100">Gujarat, Kashmir, Kerala, Rajasthan &amp; Andaman packages</p>
+          </div>
+          <span class="w-12 h-12 rounded-2xl bg-brandOrange text-white flex items-center justify-center shrink-0 text-lg">
+            <i class="fa-solid fa-arrow-right"></i>
+          </span>
+        </div>
+
+        <div onclick="filterByRegion5('International')" class="bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-3xl p-8 flex items-center justify-between gap-4 shadow-lg cursor-pointer hover:opacity-95 transition">
+          <div class="space-y-2">
+            <span class="inline-block bg-brandOrange/20 text-orange-300 text-xs font-bold px-3 py-1 rounded-full">Global Adventures</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold">International Tour Packages</h3>
+            <p class="text-sm text-slate-300">Europe, Bali, Dubai, Singapore &amp; Maldives with visa support</p>
+          </div>
+          <span class="w-12 h-12 rounded-2xl bg-brandSky text-white flex items-center justify-center shrink-0 text-lg">
+            <i class="fa-solid fa-arrow-right"></i>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trending Travel Packages (Strictly 3 on Homepage + Arrow Button to Full Packages Page) -->
+    <section class="py-16 lg:py-24 bg-white border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-brandOrange">Bestsellers</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Trending Travel Packages</h2>
+            <p class="text-slate-600 text-sm mt-1">Our top 3 customer-favorite holiday packages. Click below to browse all packages &amp; filters.</p>
+          </div>
+          <button type="button" onclick="switchView5('packages')" class="text-sm font-extrabold text-brandSky hover:text-brandSkyDark cursor-pointer self-start md:self-end">
+            Full Packages Page →
+          </button>
+        </div>
+
+        <div id="home5-trending-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+
+        <!-- Arrow Button to Full Packages Page -->
+        <div class="mt-14 flex flex-col items-center justify-center text-center">
+          <button
+            type="button"
+            onclick="switchView5('packages')"
+            class="group inline-flex items-center gap-4 bg-brandSky hover:bg-brandSkyDark text-white font-extrabold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-lg shadow-brandSky/25 transition cursor-pointer"
+          >
+            <span>Open Full Travel Packages Page</span>
+            <span class="w-9 h-9 rounded-full bg-brandOrange text-white inline-flex items-center justify-center transition-transform group-hover:translate-x-1.5">
+              <i class="fa-solid fa-arrow-right text-sm"></i>
+            </span>
+          </button>
+          <span class="text-xs text-slate-500 mt-2.5">Filter by budget, destination, duration, domestic/international &amp; travel style</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Special Offers & Promo Codes -->
+    <section class="py-16 bg-surfaceBg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brandOrange">Limited Time Deals</span>
+          <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Special Offers &amp; Discounts</h2>
+        </div>
+        <div id="home5-offers-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-us5" class="py-16 bg-white border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brandSky">The Chiramay Advantage</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Why Travel With Chiramay Holidays?</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="p-6 rounded-3xl bg-surfaceBg border border-slate-200/80">
+            <div class="w-12 h-12 rounded-2xl bg-brandSkyLight text-brandSky flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-tag"></i>
+            </div>
+            <h3 class="font-extrabold text-lg text-slate-900">Best Price Guarantee</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Transparent pricing with zero hidden charges and direct hotel partner rates.</p>
+          </div>
+          <div class="p-6 rounded-3xl bg-surfaceBg border border-slate-200/80">
+            <div class="w-12 h-12 rounded-2xl bg-orange-100 text-brandOrange flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-hotel"></i>
+            </div>
+            <h3 class="font-extrabold text-lg text-slate-900">Handpicked Stays</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Verified 3-star, 4-star, and 5-star resorts, houseboats, and private pool villas.</p>
+          </div>
+          <div class="p-6 rounded-3xl bg-surfaceBg border border-slate-200/80">
+            <div class="w-12 h-12 rounded-2xl bg-brandSkyLight text-brandSky flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-passport"></i>
+            </div>
+            <h3 class="font-extrabold text-lg text-slate-900">Visa &amp; Flight Desk</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Complete end-to-end documentation, Schengen/UAE/Asia visas, and flight bookings.</p>
+          </div>
+          <div class="p-6 rounded-3xl bg-surfaceBg border border-slate-200/80">
+            <div class="w-12 h-12 rounded-2xl bg-orange-100 text-brandOrange flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-headset"></i>
+            </div>
+            <h3 class="font-extrabold text-lg text-slate-900">24/7 On-Trip Support</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Dedicated tour manager on WhatsApp &amp; phone throughout your holiday.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials + Newsletter -->
+    <section class="py-16 bg-surfaceBg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+        <div>
+          <h2 class="text-3xl font-extrabold text-slate-900 text-center mb-10">What Our Travellers Say</h2>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-2xs">
+              <div class="text-brandOrange text-xs mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p class="text-sm text-slate-700">"Our Statue of Unity &amp; Gujarat family tour was organized seamlessly. Pure veg &amp; Jain dining options were arranged without any hassle!"</p>
+              <p class="text-xs font-extrabold text-slate-900 mt-4">— Rajesh &amp; Sneha Kulkarni, Pune</p>
+            </div>
+            <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-2xs">
+              <div class="text-brandOrange text-xs mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p class="text-sm text-slate-700">"Booked our Bali honeymoon through Chiramay Holidays. The Ubud private pool villa and Nusa Penida day trip were unforgettable."</p>
+              <p class="text-xs font-extrabold text-slate-900 mt-4">— Ananya &amp; Rohan Patil, Mumbai</p>
+            </div>
+            <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-2xs">
+              <div class="text-brandOrange text-xs mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p class="text-sm text-slate-700">"Dal Lake houseboat and Gulmarg Gondola tickets were pre-booked so we never stood in long queues. Highly recommended!"</p>
+              <p class="text-xs font-extrabold text-slate-900 mt-4">— Dr. Meera Deshmukh, Nashik</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Newsletter Banner -->
+        <div class="bg-gradient-to-r from-brandSkyDark to-brandSky rounded-3xl p-8 sm:p-10 text-white flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
+          <div class="max-w-xl">
+            <h3 class="text-2xl sm:text-3xl font-extrabold">Get Exclusive Holiday Deals in Your Inbox</h3>
+            <p class="text-sm text-sky-100 mt-1">Subscribe for seasonal flight offers, group departure dates, and early-bird discounts.</p>
+          </div>
+          <form id="newsletter-form5" class="w-full lg:w-auto flex flex-col sm:flex-row gap-3">
+            <input id="nl-email5" type="email" required placeholder="Enter your email address" class="px-4 py-3.5 rounded-xl bg-white text-slate-900 text-sm font-medium min-w-[260px]" />
+            <button type="submit" class="px-6 py-3.5 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-extrabold text-sm transition cursor-pointer shrink-0">
+              Subscribe Now
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== 2. FULL TRAVEL PACKAGES PAGE ==================== -->
+  <section id="view-packages5" class="hidden py-12 lg:py-16 min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div>
+          <button type="button" onclick="switchView5('home')" class="text-xs font-extrabold text-brandSky hover:underline mb-2 inline-block cursor-pointer">
+            ← Back to Homepage
+          </button>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">All Travel Packages</h1>
+        </div>
+        <span id="pkg5-count-badge" class="bg-brandSkyLight text-brandSkyDark text-xs font-extrabold px-4 py-2 rounded-full">
+          Showing 6 Packages
+        </span>
+      </div>
+
+      <!-- Multi-Criteria Filter Bar -->
+      <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-2xs mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div>
+          <label class="block text-[11px] font-extrabold uppercase text-slate-500 mb-1">Destination / Keyword</label>
+          <input id="f5-dest" type="text" oninput="renderPackagesPage5()" placeholder="Search destination..." class="w-full px-3.5 py-2.5 rounded-xl bg-surfaceBg border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-extrabold uppercase text-slate-500 mb-1">Region</label>
+          <select id="f5-region" onchange="renderPackagesPage5()" class="w-full px-3.5 py-2.5 rounded-xl bg-surfaceBg border border-slate-200 text-sm font-semibold">
+            <option value="all">Domestic &amp; International</option>
+            <option value="Domestic">Domestic (India)</option>
+            <option value="International">International</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-extrabold uppercase text-slate-500 mb-1">Travel Style</label>
+          <select id="f5-cat" onchange="renderPackagesPage5()" class="w-full px-3.5 py-2.5 rounded-xl bg-surfaceBg border border-slate-200 text-sm font-semibold">
+            <option value="all">All Styles</option>
+            <option value="Family">Family</option>
+            <option value="Honeymoon">Honeymoon</option>
+            <option value="Adventure">Adventure</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-extrabold uppercase text-slate-500 mb-1">Duration</label>
+          <select id="f5-dur" onchange="renderPackagesPage5()" class="w-full px-3.5 py-2.5 rounded-xl bg-surfaceBg border border-slate-200 text-sm font-semibold">
+            <option value="all">Any Duration</option>
+            <option value="short">Up to 5 Days</option>
+            <option value="long">6+ Days</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-extrabold uppercase text-slate-500 mb-1">Max Budget</label>
+          <select id="f5-budget" onchange="renderPackagesPage5()" class="w-full px-3.5 py-2.5 rounded-xl bg-surfaceBg border border-slate-200 text-sm font-semibold">
+            <option value="500000">Any Budget</option>
+            <option value="20000">Under ₹20,000</option>
+            <option value="45000">Under ₹45,000</option>
+            <option value="100000">Under ₹1,00,000</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="all5-packages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. PACKAGE DETAILS & BOOKING PAGE ==================== -->
+  <section id="view-details5" class="hidden py-12 lg:py-16 min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <button type="button" onclick="switchView5('packages')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-brandSky hover:underline cursor-pointer">
+        <i class="fa-solid fa-arrow-left"></i> Back to All Travel Packages
+      </button>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Package Information -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm">
+            <div class="relative h-72 sm:h-96 bg-slate-200">
+              <img id="det5-img" src="" alt="" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+              <div class="absolute bottom-5 left-6 right-6 text-white">
+                <span id="det5-badges" class="inline-block bg-brandOrange text-xs font-extrabold px-3 py-1 rounded-full mb-2"></span>
+                <h1 id="det5-title" class="text-2xl sm:text-4xl font-extrabold"></h1>
+                <p id="det5-loc" class="text-xs sm:text-sm text-sky-200 mt-1"></p>
+              </div>
+            </div>
+            <div class="p-6 sm:p-8 space-y-6">
+              <div>
+                <h2 class="text-lg font-extrabold text-slate-900 mb-2">Package Overview</h2>
+                <p id="det5-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-surfaceBg border border-slate-200/80">
+                  <p class="text-[11px] font-extrabold uppercase text-brandSky"><i class="fa-solid fa-hotel mr-1"></i> Hotel Accommodation</p>
+                  <p id="det5-hotel" class="text-sm font-bold text-slate-800 mt-1"></p>
+                </div>
+                <div class="p-4 rounded-2xl bg-surfaceBg border border-slate-200/80">
+                  <p class="text-[11px] font-extrabold uppercase text-brandOrange"><i class="fa-solid fa-car mr-1"></i> Transportation</p>
+                  <p id="det5-transport" class="text-sm font-bold text-slate-800 mt-1"></p>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900 mb-3">Day-by-Day Itinerary</h3>
+                <div id="det5-itinerary" class="space-y-2.5"></div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+                <div>
+                  <h4 class="text-xs font-extrabold uppercase text-emerald-700 mb-2"><i class="fa-solid fa-circle-check mr-1"></i> Inclusions</h4>
+                  <ul class="space-y-1.5 text-xs text-slate-600">
+                    <li>• Daily breakfast &amp; dinner at hotel</li>
+                    <li>• Private AC sightseeing transfers</li>
+                    <li>• Toll, parking &amp; driver allowance</li>
+                    <li>• 24/7 Chiramay Holidays concierge</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="text-xs font-extrabold uppercase text-rose-600 mb-2"><i class="fa-solid fa-circle-xmark mr-1"></i> Exclusions</h4>
+                  <ul class="space-y-1.5 text-xs text-slate-600">
+                    <li>• Airfare / Train tickets (unless specified)</li>
+                    <li>• Personal expenses &amp; adventure sports</li>
+                    <li>• Monument camera fees &amp; GST 5%</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Booking Enquiry Form -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xl sticky top-24 space-y-5">
+          <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-bold text-slate-400 uppercase">Starting Price</span>
+              <p id="det5-price" class="text-3xl font-extrabold text-brandSkyDark"></p>
+            </div>
+            <span class="text-xs font-extrabold bg-orange-100 text-brandOrangeDark px-3 py-1.5 rounded-full">Instant Confirmation</span>
+          </div>
+
+          <form id="booking-form5" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Customer Name *</label>
+              <input id="bk5-name" type="text" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-surfaceBg border border-slate-200 text-sm" />
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Email *</label>
+                <input id="bk5-email" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-surfaceBg border border-slate-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Phone / WhatsApp *</label>
+                <input id="bk5-phone" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-surfaceBg border border-slate-200 text-sm" />
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Travel Date *</label>
+                <input id="bk5-date" type="date" required class="w-full px-3.5 py-2.5 rounded-xl bg-surfaceBg border border-slate-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Travellers *</label>
+                <input id="bk5-pax" type="number" min="1" max="30" value="2" oninput="recalcBookingTotal5()" required class="w-full px-3.5 py-2.5 rounded-xl bg-surfaceBg border border-slate-200 text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Promo Code (Optional)</label>
+              <div class="flex gap-2">
+                <input id="bk5-promo" type="text" placeholder="CHIRAMAY10" class="flex-1 px-3.5 py-2.5 rounded-xl bg-surfaceBg border border-slate-200 text-sm uppercase font-mono" />
+                <button type="button" onclick="recalcBookingTotal5(true)" class="px-4 py-2.5 rounded-xl bg-brandSkyLight text-brandSkyDark font-extrabold text-xs cursor-pointer">Apply</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Special Requirements</label>
+              <textarea id="bk5-notes" rows="2" placeholder="Jain meals, honeymoon decor, senior citizen assistance..." class="w-full px-3.5 py-2 rounded-xl bg-surfaceBg border border-slate-200 text-sm"></textarea>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-brandSkyLight/60 flex items-center justify-between">
+              <span class="text-xs font-extrabold text-slate-700">Estimated Total</span>
+              <span id="bk5-total" class="text-xl font-extrabold text-brandSkyDark">₹29,998</span>
+            </div>
+
+            <div id="bk5-confirm-box" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold"></div>
+
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-extrabold text-sm shadow-lg transition cursor-pointer">
+              Submit Booking Enquiry
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. USER PROFILE & MY BOOKINGS PAGE ==================== -->
+  <section id="view-profile5" class="hidden py-12 lg:py-16 min-h-screen">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <button type="button" onclick="switchView5('home')" class="text-xs font-extrabold text-brandSky hover:underline mb-1 inline-block cursor-pointer">← Back to Home</button>
+          <h1 class="text-3xl font-extrabold text-slate-900">My Profile &amp; Bookings</h1>
+        </div>
+        <button type="button" onclick="logout5()" class="px-4 py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-extrabold cursor-pointer">Logout</button>
+      </div>
+
+      <div id="profile5-card" class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-2xs"></div>
+
+      <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-2xs space-y-4">
+        <h2 class="text-lg font-extrabold text-slate-900">My Booking History</h2>
+        <div id="profile5-bookings" class="space-y-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer id="footer5" class="bg-slate-950 text-slate-300 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800 text-sm">
+      <div class="space-y-3">
+        <p class="text-xl font-extrabold text-white"><span class="text-brandSky">CHIRAMAY</span> <span class="text-brandOrange">HOLIDAYS</span></p>
+        <p class="text-xs text-slate-400 leading-relaxed">Crafting memorable domestic &amp; international holidays from Pune with trusted hospitality and personalized care.</p>
+      </div>
+      <div>
+        <h4 class="font-extrabold text-white mb-3">Quick Links</h4>
+        <ul class="space-y-2 text-xs text-slate-400">
+          <li><a href="#top" onclick="switchView5('home', event)" class="hover:text-white">Home</a></li>
+          <li><button type="button" onclick="switchView5('packages')" class="hover:text-white cursor-pointer">All Travel Packages</button></li>
+          <li><button type="button" onclick="switchView5('profile')" class="hover:text-white cursor-pointer">My Bookings</button></li>
+          <li><a href="admin-dashboard.html" class="hover:text-brandOrange">Admin Dashboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-extrabold text-white mb-3">Top Destinations</h4>
+        <ul class="space-y-2 text-xs text-slate-400">
+          <li>Statue of Unity &amp; Gujarat</li>
+          <li>Kashmir &amp; Gulmarg</li>
+          <li>Bali &amp; Nusa Penida</li>
+          <li>Europe: Paris, Swiss &amp; Italy</li>
+        </ul>
+      </div>
+      <div class="space-y-2 text-xs text-slate-400">
+        <h4 class="font-extrabold text-white text-sm mb-3">Contact Us</h4>
+        <p><i class="fa-solid fa-location-dot text-brandOrange mr-2"></i> Pune, Maharashtra, India</p>
+        <p><i class="fa-solid fa-phone text-brandSky mr-2"></i> +91 98220 00000</p>
+        <p><i class="fa-solid fa-envelope text-brandOrange mr-2"></i> hello@chiramayholidays.in</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
+      <p>© 2026 Chiramay Holidays. All rights reserved.</p>
+      <div class="flex items-center gap-4 text-base text-slate-400">
+        <a href="https://wa.me/919822000000" target="_blank" rel="noopener" aria-label="WhatsApp" class="hover:text-emerald-400"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="#footer5" aria-label="Instagram" class="hover:text-brandOrange"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#footer5" aria-label="Facebook" class="hover:text-brandSky"><i class="fa-brands fa-facebook"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Contact Button -->
+  <a
+    href="https://wa.me/919822000000?text=Hello%20Chiramay%20Holidays!%20I%20would%20like%20to%20enquire%20about%20a%20tour%20package."
+    target="_blank"
+    rel="noopener"
+    aria-label="WhatsApp Support"
+    class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-2xl flex items-center justify-center text-2xl transition hover:scale-105"
+  >
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- ==================== AUTH MODAL (LOGIN / SIGN UP) ==================== -->
+  <div id="auth5-modal-bg" class="fixed inset-0 bg-slate-950/65 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 id="auth5-title" class="text-xl font-extrabold text-slate-900">Welcome Back</h3>
+        <button type="button" onclick="closeAuth5()" class="w-8 h-8 rounded-full bg-surfaceBg flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 bg-surfaceBg p-1 rounded-xl">
+        <button type="button" id="tab5-login" onclick="openAuth5('login')" class="py-2 rounded-lg text-xs font-extrabold bg-brandSky text-white cursor-pointer">Login</button>
+        <button type="button" id="tab5-signup" onclick="openAuth5('signup')" class="py-2 rounded-lg text-xs font-extrabold text-slate-600 cursor-pointer">Sign Up</button>
+      </div>
+
+      <form id="auth5-form" class="space-y-3.5">
+        <div id="a5-name-wrap" class="hidden">
+          <label class="block text-xs font-bold text-slate-600 mb-1">Full Name *</label>
+          <input id="a5-name" type="text" placeholder="Your Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-surfaceBg border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Email Address *</label>
+          <input id="a5-email" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-surfaceBg border border-slate-200 text-sm" />
+        </div>
+        <div id="a5-phone-wrap" class="hidden">
+          <label class="block text-xs font-bold text-slate-600 mb-1">Mobile / WhatsApp *</label>
+          <input id="a5-phone" type="tel" placeholder="+91 98XXX XXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-surfaceBg border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Password *</label>
+          <input id="a5-pass" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-surfaceBg border border-slate-200 text-sm" />
+        </div>
+        <button type="submit" id="a5-submit-btn" class="w-full py-3 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-extrabold text-sm cursor-pointer">
+          Login to Account
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== GOOGLE SHEETS DB SETUP MODAL ==================== -->
+  <div id="sheet5-modal-bg" class="fixed inset-0 bg-slate-950/65 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900"><i class="fa-solid fa-table text-emerald-600 mr-2"></i>Connect Google Sheets Database</h3>
+        <button type="button" onclick="closeSheetModal5()" class="w-8 h-8 rounded-full bg-surfaceBg flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Paste your deployed Google Apps Script Web App URL (<code class="bg-slate-100 px-1.5 py-0.5 rounded">https://script.google.com/macros/s/.../exec</code>) below to sync all packages, bookings, users, and promo offers with your Google Sheet in real time.
+      </p>
+      <form id="sheet5-form" class="space-y-3">
+        <input id="sheet5-url-input" type="url" required placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-4 py-3 rounded-xl bg-surfaceBg border border-slate-200 text-xs sm:text-sm font-mono" />
+        <div class="flex gap-2">
+          <button type="submit" class="flex-1 py-3 rounded-xl bg-brandSky hover:bg-brandSkyDark text-white font-extrabold text-xs sm:text-sm cursor-pointer">
+            Save &amp; Sync Live Sheet
+          </button>
+          <button type="button" onclick="clearSheetUrl5()" class="px-4 py-3 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs cursor-pointer">
+            Reset
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ==================== GOOGLE SHEETS BACKEND CONFIG ====================
+    const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzB4xWoI5WkzA7uIp9om-QUFheAjw3tjprSzGKMHe-AL3vhUlo7SIismk8uA4SEupxU/exec';
+    let APPS_SCRIPT_URL = localStorage.getItem('chiramay_sheet_api_url') || DEFAULT_APPS_SCRIPT_URL;
+
+    function updateSheetIndicator5() {
+      const dot = document.getElementById('sheet-dot5');
+      if (!dot) return;
+      dot.className = APPS_SCRIPT_URL
+        ? 'w-2 h-2 rounded-full bg-emerald-400'
+        : 'w-2 h-2 rounded-full bg-amber-300';
+    }
+
+    function openSheetModal5() {
+      const inp = document.getElementById('sheet5-url-input');
+      if (inp) inp.value = APPS_SCRIPT_URL;
+      document.getElementById('sheet5-modal-bg')?.classList.remove('hidden');
+    }
+
+    function closeSheetModal5() {
+      document.getElementById('sheet5-modal-bg')?.classList.add('hidden');
+    }
+
+    function clearSheetUrl5() {
+      localStorage.removeItem('chiramay_sheet_api_url');
+      APPS_SCRIPT_URL = '';
+      updateSheetIndicator5();
+      closeSheetModal5();
+      showToast5('Disconnected Google Sheets URL (using local fallback)');
+    }
+
+    document.getElementById('sheet5-modal-bg')?.addEventListener('click', closeSheetModal5);
+
+    document.getElementById('sheet5-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      APPS_SCRIPT_URL = document.getElementById('sheet5-url-input').value.trim();
+      localStorage.setItem('chiramay_sheet_api_url', APPS_SCRIPT_URL);
+      closeSheetModal5();
+      await syncFromGoogleSheets5(true);
+    });
+
+    async function postToSheet5(action, payload) {
+      if (!APPS_SCRIPT_URL) return null;
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, payload })
+        });
+        return await res.json();
+      } catch (err) {
+        console.warn('Google Sheet POST error:', err);
+        return null;
+      }
+    }
+
+    async function syncFromGoogleSheets5(notify = false) {
+      updateSheetIndicator5();
+      if (!APPS_SCRIPT_URL) return;
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?t=${Date.now()}`);
+        const data = await res.json();
+        if (data && data.ok) {
+          if (Array.isArray(data.packages) && data.packages.length) {
+            packages5 = data.packages.map(p => ({
+              ...p,
+              days: Number(p.days || 5),
+              price: Number(p.price || 15000),
+              rating: Number(p.rating || 4.9),
+              itinerary: Array.isArray(p.itinerary) ? p.itinerary : [
+                `Day 1: Arrival at ${p.destination} & hotel check-in.`,
+                `Day 2–${Math.max(2, Number(p.days || 5) - 1)}: Guided sightseeing & curated experiences.`,
+                `Day ${Number(p.days || 5)}: Breakfast & departure transfer.`
+              ]
+            }));
+          }
+          if (Array.isArray(data.bookings)) {
+            bookings5 = data.bookings.map(b => ({
+              id: b.id,
+              customer: b.name || b.customer || 'Guest',
+              email: b.email || '',
+              phone: b.phone || '',
+              pkgTitle: b.packageTitle || b.pkgTitle || '',
+              date: b.date || '',
+              pax: Number(b.pax || 1),
+              total: Number(b.total || 0),
+              status: b.status || 'Confirmed'
+            }));
+          }
+          if (Array.isArray(data.users) && data.users.length) {
+            users5 = data.users;
+          }
+          if (Array.isArray(data.offers) && data.offers.length) {
+            offers5 = data.offers.map(o => ({ ...o, pct: Number(o.pct || 10) }));
+          }
+          renderHome5();
+          if (!document.getElementById('view-packages5')?.classList.contains('hidden')) renderPackagesPage5();
+          if (notify) showToast5('Synced live data from Google Sheets!');
+        }
+      } catch (err) {
+        if (notify) showToast5('Could not reach Google Sheet URL. Check deployment access ("Anyone").');
+      }
+    }
+
+    // ==================== INITIAL DATA ====================
+    let packages5 = [
+      {
+        id: 'pkg-sou',
+        title: 'Statue of Unity & Royal Gujarat',
+        destination: 'Kevadia, Gujarat',
+        type: 'Domestic',
+        category: 'Family',
+        days: 4,
+        durationText: '4 Days / 3 Nights',
+        price: 14999,
+        rating: 4.9,
+        shortDesc: 'Viewing gallery, evening laser show, luxury tent city stay & Vadodara palace tour.',
+        image: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=900&q=80',
+        hotel: '4-Star Luxury Tent City / Resort at Kevadia',
+        transport: 'Private AC Sedan / SUV',
+        itinerary: [
+          'Day 1: Arrival at Kevadia, check-in & Statue of Unity evening laser show.',
+          'Day 2: SOU Viewing Gallery, Sardar Sarovar Dam, Valley of Flowers & Jungle Safari.',
+          'Day 3: Excursion to Laxmi Vilas Palace Vadodara & cultural evening.',
+          'Day 4: Ahmedabad heritage walk & departure.'
+        ]
+      },
+      {
+        id: 'pkg-kashmir',
+        title: 'Kashmir Paradise & Gulmarg Snow',
+        destination: 'Srinagar & Gulmarg, Kashmir',
+        type: 'Domestic',
+        category: 'Honeymoon',
+        days: 6,
+        durationText: '6 Days / 5 Nights',
+        price: 24500,
+        rating: 4.9,
+        shortDesc: 'Dal Lake cedar houseboat, Gulmarg Gondola ride, Pahalgam valleys & Shikara cruise.',
+        image: 'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=900&q=80',
+        hotel: 'Deluxe Cedar Houseboat + 4-Star Mountain Resorts',
+        transport: 'Dedicated Private Innova',
+        itinerary: [
+          'Day 1: Srinagar arrival, houseboat check-in & sunset Shikara ride on Dal Lake.',
+          'Day 2: Full-day excursion to Gulmarg & Gondola Phase 1 & 2.',
+          'Day 3–4: Pahalgam valley, Betaab Valley & Aru Valley tour.',
+          'Day 5–6: Mughal Gardens, local crafts market & airport drop.'
+        ]
+      },
+      {
+        id: 'pkg-bali',
+        title: 'Bali Tropical Villa & Nusa Penida',
+        destination: 'Ubud & Seminyak, Bali',
+        type: 'International',
+        category: 'Honeymoon',
+        days: 6,
+        durationText: '6 Days / 5 Nights',
+        price: 44999,
+        rating: 4.8,
+        shortDesc: 'Private pool villa in Ubud, Nusa Penida island speedboat tour & Uluwatu sunset.',
+        image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=80',
+        hotel: 'Seminyak Resort + Ubud Private Pool Villa',
+        transport: 'Private AC Vehicle & Speedboat',
+        itinerary: [
+          'Day 1–2: Arrival in Bali, Uluwatu Temple sunset & Kecak dance.',
+          'Day 3: Nusa Penida West Island tour (Kelingking & Crystal Bay).',
+          'Day 4–5: Ubud private pool villa, Tegalalang rice terraces & Bali Swing.',
+          'Day 6: Leisure shopping & airport transfer.'
+        ]
+      },
+      {
+        id: 'pkg-europe',
+        title: 'Grand Europe: Paris, Swiss & Italy',
+        destination: 'France, Switzerland & Italy',
+        type: 'International',
+        category: 'Family',
+        days: 10,
+        durationText: '10 Days / 9 Nights',
+        price: 169000,
+        rating: 4.9,
+        shortDesc: 'Eiffel Tower 2nd level, Mt. Titlis Ice Flyer, Venice Gondola & Rome Colosseum.',
+        image: 'https://images.unsplash.com/photo-1502602898669-a300c0cd0e5d?auto=format&fit=crop&w=900&q=80',
+        hotel: '4-Star International Chain Hotels',
+        transport: 'Luxury AC Euro-Coach',
+        itinerary: [
+          'Day 1–3: Paris sightseeing, Eiffel Tower & Seine River cruise.',
+          'Day 4–6: Swiss Alps, Mt. Titlis, Lucerne & Rhine Falls.',
+          'Day 7–10: Venice, Florence, Rome Vatican & return flight.'
+        ]
+      },
+      {
+        id: 'pkg-kerala',
+        title: 'Kerala Munnar Hills & Alleppey Houseboat',
+        destination: 'Munnar & Alleppey, Kerala',
+        type: 'Domestic',
+        category: 'Family',
+        days: 5,
+        durationText: '5 Days / 4 Nights',
+        price: 18500,
+        rating: 4.8,
+        shortDesc: 'Lush tea gardens, Eravikulam National Park, spice plantations & overnight houseboat.',
+        image: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=900&q=80',
+        hotel: 'Munnar Hill Resort + Private Alleppey Houseboat',
+        transport: 'Private AC Cab',
+        itinerary: [
+          'Day 1–2: Kochi arrival, Munnar tea estates & Mattupetty Dam.',
+          'Day 3: Thekkady spice plantation & Kathakali cultural show.',
+          'Day 4–5: Overnight Alleppey luxury houseboat & Kochi departure.'
+        ]
+      },
+      {
+        id: 'pkg-dubai',
+        title: 'Dubai & Abu Dhabi Skyline Adventure',
+        destination: 'Dubai & Abu Dhabi, UAE',
+        type: 'International',
+        category: 'Adventure',
+        days: 5,
+        durationText: '5 Days / 4 Nights',
+        price: 39999,
+        rating: 4.8,
+        shortDesc: 'Burj Khalifa 124th floor, 4x4 Desert Safari BBQ, Marina Dhow Cruise & Abu Dhabi tour.',
+        image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80',
+        hotel: '4-Star Bur Dubai Hotel',
+        transport: 'Private Airport & Tour Transfers',
+        itinerary: [
+          'Day 1–2: Marina Dhow Cruise, Dubai city tour & Burj Khalifa.',
+          'Day 3–4: 4x4 Desert Safari BBQ & Abu Dhabi BAPS Mandir + Grand Mosque.',
+          'Day 5: Gold Souk shopping & departure.'
+        ]
+      }
+    ];
+
+    let offers5 = [
+      { code: 'CHIRAMAY10', pct: 10, desc: 'Flat 10% OFF on all Domestic Family Holidays' },
+      { code: 'FLYGLOBAL12', pct: 12, desc: '12% Early-Bird Discount on Bali, Dubai & Europe' },
+      { code: 'HONEYMOON15', pct: 15, desc: 'Special 15% Couple Savings on Honeymoon Packages' }
+    ];
+
+    let bookings5 = [
+      { id: 'BK-1041', customer: 'Rajesh Kulkarni', email: 'rajesh@example.com', phone: '+91 98220 11111', pkgTitle: 'Statue of Unity & Royal Gujarat', date: '2026-12-22', pax: 4, total: 53996, status: 'Confirmed' },
+      { id: 'BK-1042', customer: 'Ananya Patil', email: 'ananya@example.com', phone: '+91 98220 22222', pkgTitle: 'Bali Tropical Villa & Nusa Penida', date: '2027-01-14', pax: 2, total: 79198, status: 'Pending' }
+    ];
+
+    let users5 = [
+      { name: 'Rajesh Kulkarni', email: 'rajesh@example.com', phone: '+91 98220 11111', role: 'Traveler' },
+      { name: 'Ananya Patil', email: 'ananya@example.com', phone: '+91 98220 22222', role: 'Traveler' },
+      { name: 'Admin Desk', email: 'admin@chiramayholidays.in', phone: '+91 98220 00000', role: 'Admin' }
+    ];
+
+    let currentUser5 = JSON.parse(localStorage.getItem('chiramay_logged_user') || 'null');
+    let selectedPkg5 = packages5[0];
+    let authMode5 = 'login';
+    let pendingProtectedView5 = null;
+
+    function rs5(n) {
+      return '₹' + Math.round(n).toLocaleString('en-IN');
+    }
+
+    function showToast5(msg) {
+      const box = document.getElementById('toast5');
+      const txt = document.getElementById('toast5-msg');
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window.__t5);
+      window.__t5 = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    // ==================== VIEW ROUTER ====================
+    function switchView5(view, e) {
+      if (e) e.preventDefault();
+      if ((view === 'profile' || view === 'details') && !currentUser5) {
+        pendingProtectedView5 = view;
+        openAuth5('login');
+        showToast5('Please Login or Sign Up to continue');
+        return;
+      }
+      ['home', 'packages', 'details', 'profile'].forEach(v => {
+        document.getElementById(`view-${v}5`)?.classList.add('hidden');
+      });
+      document.getElementById(`view-${view}5`)?.classList.remove('hidden');
+
+      if (view === 'home') renderHome5();
+      if (view === 'packages') renderPackagesPage5();
+      if (view === 'profile') renderProfile5();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== CARD RENDERING ====================
+    function pkgCard5(pkg) {
+      return `
+        <article class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-2xs hover:shadow-xl transition flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 bg-slate-200 overflow-hidden">
+              <img src="${pkg.image}" onerror="this.src='https://placehold.co/800x600/0284C7/FFFFFF?text=Chiramay+Holidays'" alt="${pkg.title}" class="w-full h-full object-cover" />
+              <span class="absolute top-3.5 left-3.5 bg-brandSky text-white text-xs font-extrabold px-3 py-1 rounded-full">${pkg.type}</span>
+              <span class="absolute top-3.5 right-3.5 bg-white/95 text-slate-900 text-xs font-extrabold px-2.5 py-1 rounded-full">
+                <i class="fa-solid fa-star text-brandOrange mr-1"></i>${pkg.rating}
+              </span>
+              <span class="absolute bottom-3 left-3.5 text-white text-xs font-semibold drop-shadow">
+                <i class="fa-solid fa-location-dot text-orange-300 mr-1"></i>${pkg.destination}
+              </span>
+            </div>
+            <div class="p-6">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-brandOrange">${pkg.durationText} • ${pkg.category}</p>
+              <h3 class="text-xl font-extrabold text-slate-900 mt-1">${pkg.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-2 line-clamp-2">${pkg.shortDesc}</p>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+            <div>
+              <span class="block text-[11px] text-slate-400">Starting per person</span>
+              <span class="text-xl sm:text-2xl font-extrabold text-brandSkyDark">${rs5(pkg.price)}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="openPackageDetails5('${pkg.id}')" class="px-3.5 py-2.5 rounded-xl bg-brandSkyLight text-brandSkyDark hover:bg-brandSky hover:text-white text-xs font-extrabold transition cursor-pointer">
+                View Details
+              </button>
+              <button type="button" onclick="openPackageDetails5('${pkg.id}', true)" class="px-3.5 py-2.5 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white text-xs font-extrabold transition cursor-pointer">
+                Book Now
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHome5() {
+      const grid = document.getElementById('home5-trending-grid');
+      if (grid) {
+        grid.innerHTML = packages5.slice(0, 3).map(pkgCard5).join('');
+      }
+      const offGrid = document.getElementById('home5-offers-grid');
+      if (offGrid) {
+        offGrid.innerHTML = offers5.map(o => `
+          <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-2xs flex flex-col justify-between gap-4">
+            <div>
+              <span class="inline-block bg-orange-100 text-brandOrangeDark text-xs font-extrabold px-3 py-1 rounded-full">${o.pct}% OFF</span>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-3">${o.desc}</h3>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+              <code class="text-xs font-extrabold bg-brandSkyLight text-brandSkyDark px-3 py-1.5 rounded-lg">${o.code}</code>
+              <button type="button" onclick="copyPromo5('${o.code}')" class="text-xs font-extrabold text-brandOrange hover:underline cursor-pointer">Copy Code</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function copyPromo5(code) {
+      navigator.clipboard?.writeText(code);
+      showToast5(`Promo code ${code} copied!`);
+    }
+
+    // ==================== SEARCH & FILTERS ====================
+    function filterByDest5(dest) {
+      switchView5('packages');
+      const el = document.getElementById('f5-dest');
+      if (el) el.value = dest;
+      renderPackagesPage5();
+    }
+
+    function filterByRegion5(region) {
+      switchView5('packages');
+      const el = document.getElementById('f5-region');
+      if (el) el.value = region;
+      renderPackagesPage5();
+    }
+
+    document.getElementById('hero-search-form5')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = document.getElementById('hs-dest').value;
+      const b = document.getElementById('hs-budget').value;
+      switchView5('packages');
+      document.getElementById('f5-dest').value = d;
+      document.getElementById('f5-budget').value = b;
+      renderPackagesPage5();
+    });
+
+    function renderPackagesPage5() {
+      const grid = document.getElementById('all5-packages-grid');
+      if (!grid) return;
+      const q = (document.getElementById('f5-dest')?.value || '').trim().toLowerCase();
+      const reg = document.getElementById('f5-region')?.value || 'all';
+      const cat = document.getElementById('f5-cat')?.value || 'all';
+      const dur = document.getElementById('f5-dur')?.value || 'all';
+      const maxB = parseInt(document.getElementById('f5-budget')?.value || '500000', 10);
+
+      const list = packages5.filter(p => {
+        const okQ = !q || p.title.toLowerCase().includes(q) || p.destination.toLowerCase().includes(q);
+        const okR = reg === 'all' || p.type === reg;
+        const okC = cat === 'all' || p.category === cat;
+        const okD = dur === 'all' || (dur === 'short' ? p.days <= 5 : p.days >= 6);
+        const okB = p.price <= maxB;
+        return okQ && okR && okC && okD && okB;
+      });
+
+      const badge = document.getElementById('pkg5-count-badge');
+      if (badge) badge.textContent = `Showing ${list.length} Package${list.length === 1 ? '' : 's'}`;
+
+      grid.innerHTML = list.length
+        ? list.map(pkgCard5).join('')
+        : `<div class="col-span-full bg-white rounded-3xl p-10 text-center text-slate-600 font-semibold">No packages match your selected filters. Try increasing your budget or clearing search.</div>`;
+    }
+
+    // ==================== PACKAGE DETAILS & BOOKING ====================
+    function openPackageDetails5(id, focusForm = false) {
+      const pkg = packages5.find(p => p.id === id) || packages5[0];
+      selectedPkg5 = pkg;
+
+      if (!currentUser5) {
+        pendingProtectedView5 = 'details';
+        openAuth5('login');
+        showToast5('Please Login or Sign Up to view details & book this tour');
+        return;
+      }
+
+      switchView5('details');
+
+      document.getElementById('det5-img').src = pkg.image;
+      document.getElementById('det5-badges').textContent = `${pkg.type} • ${pkg.category} • ${pkg.durationText}`;
+      document.getElementById('det5-title').textContent = pkg.title;
+      document.getElementById('det5-loc').textContent = `${pkg.destination} • Rating ${pkg.rating}/5`;
+      document.getElementById('det5-desc').textContent = pkg.shortDesc;
+      document.getElementById('det5-hotel').textContent = pkg.hotel;
+      document.getElementById('det5-transport').textContent = pkg.transport;
+      document.getElementById('det5-price').textContent = rs5(pkg.price);
+      document.getElementById('det5-itinerary').innerHTML = pkg.itinerary
+        .map(day => `<div class="p-3.5 rounded-2xl bg-surfaceBg border border-slate-200/70 text-xs sm:text-sm text-slate-700 font-medium">${day}</div>`)
+        .join('');
+
+      document.getElementById('bk5-confirm-box')?.classList.add('hidden');
+      if (currentUser5) {
+        document.getElementById('bk5-name').value = currentUser5.name;
+        document.getElementById('bk5-email').value = currentUser5.email;
+        document.getElementById('bk5-phone').value = currentUser5.phone || '';
+      }
+      recalcBookingTotal5();
+
+      if (focusForm) {
+        document.getElementById('bk5-name')?.focus();
+      }
+    }
+
+    function recalcBookingTotal5(notify = false) {
+      const pax = Math.max(1, parseInt(document.getElementById('bk5-pax')?.value || '2', 10));
+      const code = (document.getElementById('bk5-promo')?.value || '').trim().toUpperCase();
+      let total = selectedPkg5.price * pax;
+      const foundOffer = offers5.find(o => o.code === code);
+      if (foundOffer) {
+        total = total * (1 - foundOffer.pct / 100);
+        if (notify) showToast5(`Applied ${foundOffer.code} (${foundOffer.pct}% OFF)!`);
+      } else if (notify && code) {
+        showToast5('Invalid promo code');
+      }
+      const el = document.getElementById('bk5-total');
+      if (el) el.textContent = rs5(total);
+      return Math.round(total);
+    }
+
+    document.getElementById('booking-form5')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('bk5-name').value.trim();
+      const email = document.getElementById('bk5-email').value.trim();
+      const phone = document.getElementById('bk5-phone').value.trim();
+      const date = document.getElementById('bk5-date').value;
+      const pax = parseInt(document.getElementById('bk5-pax').value || '2', 10);
+      const total = recalcBookingTotal5();
+      const refId = 'BK-' + Math.floor(1050 + Math.random() * 8900);
+
+      const newBooking = {
+        id: refId,
+        customer: name,
+        email,
+        phone,
+        pkgTitle: selectedPkg5.title,
+        date,
+        pax,
+        total,
+        status: 'Confirmed'
+      };
+      bookings5.unshift(newBooking);
+
+      postToSheet5('addBooking', {
+        id: refId,
+        name,
+        email,
+        phone,
+        packageTitle: selectedPkg5.title,
+        date,
+        pax,
+        total,
+        notes: document.getElementById('bk5-notes')?.value.trim() || 'Standard itinerary',
+        status: 'Confirmed'
+      });
+
+      const box = document.getElementById('bk5-confirm-box');
+      if (box) {
+        box.innerHTML = `Booking Enquiry Confirmed! Reference ID: <span class="underline">${refId}</span> for ${selectedPkg5.title} (${pax} Travellers, Total ${rs5(total)}).`;
+        box.classList.remove('hidden');
+      }
+      showToast5(`Booking ${refId} saved! View it in My Bookings.`);
+    });
+
+    // ==================== AUTH & PROFILE ====================
+    function openAuth5(mode = 'login') {
+      authMode5 = mode;
+      document.getElementById('auth5-modal-bg')?.classList.remove('hidden');
+      const isSign = mode === 'signup';
+      document.getElementById('auth5-title').textContent = isSign ? 'Create Your Account' : 'Welcome Back';
+      document.getElementById('a5-name-wrap')?.classList.toggle('hidden', !isSign);
+      document.getElementById('a5-phone-wrap')?.classList.toggle('hidden', !isSign);
+      document.getElementById('a5-submit-btn').textContent = isSign ? 'Create Account' : 'Login to Account';
+
+      document.getElementById('tab5-login').className = !isSign
+        ? 'py-2 rounded-lg text-xs font-extrabold bg-brandSky text-white cursor-pointer'
+        : 'py-2 rounded-lg text-xs font-extrabold text-slate-600 cursor-pointer';
+      document.getElementById('tab5-signup').className = isSign
+        ? 'py-2 rounded-lg text-xs font-extrabold bg-brandSky text-white cursor-pointer'
+        : 'py-2 rounded-lg text-xs font-extrabold text-slate-600 cursor-pointer';
+    }
+
+    function closeAuth5() {
+      document.getElementById('auth5-modal-bg')?.classList.add('hidden');
+    }
+
+    document.getElementById('auth5-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('a5-email').value.trim();
+      const nameInput = document.getElementById('a5-name').value.trim();
+      const phoneInput = document.getElementById('a5-phone').value.trim();
+
+      if (authMode5 === 'signup') {
+        const userObj = {
+          name: nameInput || email.split('@')[0],
+          email,
+          phone: phoneInput || '+91 98220 00000',
+          role: 'Traveler'
+        };
+        users5.push(userObj);
+        currentUser5 = userObj;
+        localStorage.setItem('chiramay_logged_user', JSON.stringify(currentUser5));
+        postToSheet5('registerUser', userObj);
+      } else {
+        const existing = users5.find(u => u.email.toLowerCase() === email.toLowerCase());
+        if (!existing) {
+          showToast5('Account not found! Switching to Sign Up so you can register.');
+          openAuth5('signup');
+          document.getElementById('a5-email').value = email;
+          return;
+        }
+        currentUser5 = existing;
+        localStorage.setItem('chiramay_logged_user', JSON.stringify(currentUser5));
+      }
+
+      updateAuthUI5();
+      closeAuth5();
+      showToast5(`Welcome, ${currentUser5.name}!`);
+      e.target.reset();
+      if (pendingProtectedView5) {
+        const target = pendingProtectedView5;
+        pendingProtectedView5 = null;
+        if (target === 'details') {
+          openPackageDetails5(selectedPkg5.id);
+        } else {
+          switchView5(target);
+        }
+      }
+    });
+
+    function updateAuthUI5() {
+      const guest = document.getElementById('auth-guest-btns');
+      const userBox = document.getElementById('auth-user-btns');
+      if (currentUser5) {
+        guest?.classList.add('hidden');
+        userBox?.classList.remove('hidden');
+        userBox?.classList.add('flex');
+        document.getElementById('nav-user-name').textContent = currentUser5.name;
+      } else {
+        guest?.classList.remove('hidden');
+        userBox?.classList.add('hidden');
+        userBox?.classList.remove('flex');
+      }
+    }
+
+    function logout5() {
+      currentUser5 = null;
+      localStorage.removeItem('chiramay_logged_user');
+      updateAuthUI5();
+      showToast5('Logged out');
+      switchView5('home');
+    }
+
+    function renderProfile5() {
+      if (!currentUser5) {
+        pendingProtectedView5 = 'profile';
+        openAuth5('login');
+        return;
+      }
+      const card = document.getElementById('profile5-card');
+      const list = document.getElementById('profile5-bookings');
+      const activeUser = currentUser5;
+      if (card) {
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase text-brandSky">${activeUser.role} Account</span>
+              <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">${activeUser.name}</h2>
+              <p class="text-xs text-slate-500 mt-1">${activeUser.email} • ${activeUser.phone || '+91 98220 00000'}</p>
+            </div>
+            <button type="button" onclick="switchView5('packages')" class="px-5 py-2.5 rounded-xl bg-brandOrange text-white text-xs font-extrabold cursor-pointer">Book New Trip</button>
+          </div>
+        `;
+      }
+      if (list) {
+        const userBookings = bookings5.filter(b => b.email?.toLowerCase() === activeUser.email.toLowerCase());
+        const showList = userBookings.length ? userBookings : bookings5.slice(0, 2);
+        list.innerHTML = showList.map(b => `
+          <div class="p-4 rounded-2xl bg-surfaceBg border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-extrabold text-brandSky">${b.id}</span>
+              <h3 class="font-extrabold text-slate-900">${b.pkgTitle}</h3>
+              <p class="text-xs text-slate-500">Travel Date: ${b.date || 'Flexible'} • ${b.pax} Travellers</p>
+            </div>
+            <div class="text-right">
+              <p class="font-extrabold text-slate-900">${rs5(b.total)}</p>
+              <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${b.status === 'Confirmed' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${b.status}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // Newsletter & Drawer Events
+    document.getElementById('newsletter-form5')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('nl-email5')?.value.trim();
+      if (email) postToSheet5('addNewsletter', { email });
+      showToast5('Subscribed to Chiramay Holidays deals!');
+      e.target.reset();
+    });
+
+    function closeMob5() {
+      document.getElementById('mob-bg5')?.classList.add('hidden');
+      document.getElementById('mob-panel5')?.classList.add('translate-x-full');
+    }
+
+    document.getElementById('mob-open5')?.addEventListener('click', () => {
+      document.getElementById('mob-bg5')?.classList.remove('hidden');
+      document.getElementById('mob-panel5')?.classList.remove('translate-x-full');
+    });
+    document.getElementById('mob-close5')?.addEventListener('click', closeMob5);
+    document.getElementById('mob-bg5')?.addEventListener('click', closeMob5);
+    document.getElementById('auth5-modal-bg')?.addEventListener('click', closeAuth5);
+
+    // Initialize
+    updateAuthUI5();
+    renderHome5();
+    syncFromGoogleSheets5(false);
+  </script>
+</body>
+</html>

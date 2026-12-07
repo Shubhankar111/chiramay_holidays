@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chiramay Holidays — Admin Dashboard (design5)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Arial', 'sans-serif'],
+            serifLogo: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            brandSky: '#0284C7',
+            brandSkyLight: '#E0F2FE',
+            brandSkyDark: '#0369A1',
+            brandOrange: '#F97316',
+            brandOrangeDark: '#EA580C',
+            surfaceSoft: '#F8FAFC',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surfaceSoft text-slate-900 font-sans antialiased selection:bg-brandOrange selection:text-white">
+
+  <!-- ==================== ADMIN LOGIN GATE ==================== -->
+  <div id="admin-login-gate" class="fixed inset-0 z-[90] bg-gradient-to-br from-slate-950 via-brandSkyDark to-slate-900 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 sm:p-9 shadow-2xl border border-slate-200 space-y-6">
+      <div class="text-center space-y-2">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brandSkyLight text-brandSkyDark text-2xl mx-auto">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h1 class="text-2xl font-extrabold text-slate-900">Chiramay Admin Console</h1>
+        <p class="text-xs text-slate-500">Sign in with authorized admin credentials to manage tours &amp; bookings</p>
+      </div>
+
+      <form id="admin-gate-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Admin Email *</label>
+          <input id="gate-email" type="email" required value="admin@chiramayholidays.in" placeholder="admin@chiramayholidays.in" class="w-full px-4 py-3 rounded-xl bg-surfaceSoft border border-slate-200 text-sm focus:outline-hidden focus:border-brandSky" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Admin Password *</label>
+          <input id="gate-pass" type="password" required placeholder="Enter admin password" class="w-full px-4 py-3 rounded-xl bg-surfaceSoft border border-slate-200 text-sm focus:outline-hidden focus:border-brandSky" />
+        </div>
+        <div id="gate-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold"></div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-extrabold text-sm shadow-md transition cursor-pointer">
+          <i class="fa-solid fa-lock-open mr-1.5"></i> Unlock Admin Dashboard
+        </button>
+      </form>
+
+      <div class="bg-surfaceSoft border border-slate-200/80 rounded-2xl p-3.5 text-[11px] text-slate-600 space-y-1">
+        <p class="font-extrabold text-slate-800">Default Admin Credentials:</p>
+        <p>Email: <span class="font-mono font-bold text-brandSkyDark">admin@chiramayholidays.in</span></p>
+        <p>Password: <span class="font-mono font-bold text-brandOrangeDark">Chiramay@2026</span></p>
+      </div>
+
+      <div class="text-center">
+        <a href="index.html" class="text-xs font-bold text-slate-500 hover:text-brandSkyDark">← Back to Customer Website</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="adm-toast" class="fixed bottom-5 right-5 z-[70] hidden max-w-sm bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 text-xs sm:text-sm font-semibold">
+    <i class="fa-solid fa-circle-check text-brandOrange text-base"></i>
+    <span id="adm-toast-msg">Changes saved</span>
+  </div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sb-backdrop" class="fixed inset-0 bg-slate-950/50 z-40 hidden lg:hidden"></div>
+
+  <div class="min-h-screen flex">
+    <!-- ==================== LEFT SIDEBAR ==================== -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-white border-r border-slate-200 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-300 shrink-0">
+      <div>
+        <!-- Brand Header -->
+        <div class="h-20 px-5 border-b border-slate-100 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <svg viewBox="0 0 242 76" class="h-11 w-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chiramay Holidays Logo">
+              <circle cx="37" cy="38" r="30" fill="none" stroke="#F97316" stroke-width="4.5" stroke-dasharray="15 5 11 6 17 5"/>
+              <circle cx="37" cy="38" r="26" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="9 8 13 7"/>
+              <circle cx="37" cy="38" r="33" fill="none" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="7 11 11 8"/>
+              <polygon points="35,11 37,3 39,11 41,17 33,17" fill="#EA580C"/>
+              <circle cx="37" cy="38" r="19" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+              <g fill="#0F172A">
+                <rect x="29.5" y="50" width="15" height="2" rx="0.5"/>
+                <path d="M34 38 L33 50 L36.2 50 L37 43.2 L37.8 50 L41 50 L40 38 Z"/>
+                <path d="M33.2 27 L40.8 27 L41.7 38.2 L32.3 38.2 Z"/>
+                <circle cx="37" cy="23.8" r="2.6"/>
+              </g>
+              <path d="M56 25 Q95 6 122 33" fill="none" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round"/>
+              <g transform="translate(83, 11) rotate(-18)" fill="#0284C7">
+                <path d="M17.5 4 L11.5 4 L5.8 0 L2.8 0 L5.8 4 L1 4 L-0.5 2 L-1.8 2 L-0.5 5 L-1.8 8 L-0.5 8 L1 6 L5.8 6 L2.8 10 L5.8 10 L11.5 6 L17.5 6 Q19.5 5 17.5 4 Z"/>
+              </g>
+              <text x="75" y="38" font-family="Newsreader, Georgia, serif" font-weight="700" font-size="22" letter-spacing="0.4" fill="#0284C7">CHIRAMAY</text>
+              <text x="75" y="60" font-family="Newsreader, Georgia, serif" font-weight="700" font-size="18" letter-spacing="2.5" fill="#F97316">HOLIDAYS</text>
+            </svg>
+          </div>
+          <button id="sb-close" type="button" class="lg:hidden w-8 h-8 rounded-lg bg-surfaceSoft text-slate-600 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="p-4 space-y-1.5 text-sm font-bold">
+          <p class="px-3 pt-1 pb-2 text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Admin Console</p>
+
+          <button type="button" onclick="navAdmin('overview')" data-nav="overview" class="sb-link w-full flex items-center justify-between px-3.5 py-3 rounded-xl bg-brandSky text-white transition cursor-pointer">
+            <span class="flex items-center gap-3"><i class="fa-solid fa-chart-pie w-4"></i> Dashboard Overview</span>
+          </button>
+
+          <button type="button" onclick="navAdmin('packages')" data-nav="packages" class="sb-link w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-slate-600 hover:bg-surfaceSoft transition cursor-pointer">
+            <span class="flex items-center gap-3"><i class="fa-solid fa-suitcase-rolling w-4"></i> Tour Packages</span>
+            <span id="sb-pkg-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-brandSkyLight text-brandSkyDark">6</span>
+          </button>
+
+          <button type="button" onclick="navAdmin('bookings')" data-nav="bookings" class="sb-link w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-slate-600 hover:bg-surfaceSoft transition cursor-pointer">
+            <span class="flex items-center gap-3"><i class="fa-solid fa-calendar-check w-4"></i> Bookings &amp; Enquiries</span>
+            <span id="sb-bk-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-orange-100 text-brandOrangeDark">4</span>
+          </button>
+
+          <button type="button" onclick="navAdmin('users')" data-nav="users" class="sb-link w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-slate-600 hover:bg-surfaceSoft transition cursor-pointer">
+            <span class="flex items-center gap-3"><i class="fa-solid fa-users w-4"></i> Registered Users</span>
+            <span id="sb-usr-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">4</span>
+          </button>
+
+          <button type="button" onclick="navAdmin('offers')" data-nav="offers" class="sb-link w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-slate-600 hover:bg-surfaceSoft transition cursor-pointer">
+            <span class="flex items-center gap-3"><i class="fa-solid fa-tags w-4"></i> Offers &amp; Discounts</span>
+            <span id="sb-off-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">3</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Admin Card -->
+      <div class="p-4 border-t border-slate-100">
+        <div class="bg-gradient-to-br from-brandSkyDark to-brandSky text-white p-4 rounded-2xl space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center font-extrabold text-sm">CH</div>
+              <div>
+                <p id="adm-logged-name" class="text-xs font-extrabold">Chiramay Admin</p>
+                <p class="text-[11px] text-sky-100">Pune Head Office</p>
+              </div>
+            </div>
+            <button type="button" onclick="logoutAdminGate()" title="Logout Admin" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-rose-500 text-white flex items-center justify-center text-xs transition cursor-pointer">
+              <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+          </div>
+          <a href="index.html" class="block text-center text-xs font-bold bg-brandOrange hover:bg-brandOrangeDark text-white py-2 rounded-xl transition">
+            <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> View Live Website
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header Bar -->
+      <header class="sticky top-0 z-30 h-20 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 sm:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="sb-open" type="button" aria-label="Open sidebar" class="lg:hidden w-10 h-10 rounded-xl bg-surfaceSoft border border-slate-200 flex items-center justify-center text-slate-800">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <h1 id="page-heading" class="text-lg sm:text-xl font-extrabold text-slate-900">Dashboard Overview</h1>
+            <p class="text-xs text-slate-500 hidden sm:block">Manage packages, customer bookings, users &amp; seasonal discounts</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <button type="button" onclick="openSheetModalAdmin()" id="adm-sheet-btn" class="inline-flex items-center gap-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl transition cursor-pointer">
+            <span id="adm-sheet-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+            <span>Google Sheets DB</span>
+          </button>
+          <button type="button" onclick="syncAdminFromSheet(true)" title="Refresh from Google Sheet" class="w-10 h-10 rounded-xl bg-surfaceSoft hover:bg-brandSkyLight border border-slate-200 text-brandSkyDark flex items-center justify-center transition cursor-pointer">
+            <i class="fa-solid fa-rotate"></i>
+          </button>
+          <button type="button" onclick="navAdmin('packages'); openPkgModal()" class="inline-flex items-center gap-2 bg-brandOrange hover:bg-brandOrangeDark text-white text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+            <i class="fa-solid fa-plus"></i>
+            <span>Add Package</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-8">
+
+        <!-- ==================== SECTION 1: OVERVIEW ==================== -->
+        <section id="sec-overview" class="space-y-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+            <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-2xs flex items-center justify-between">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Revenue</p>
+                <p id="kpi-rev" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">₹3,31,194</p>
+                <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 mt-1"><i class="fa-solid fa-arrow-trend-up"></i> +18.4% this month</span>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-brandSkyLight text-brandSky flex items-center justify-center text-xl">
+                <i class="fa-solid fa-indian-rupee-sign"></i>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-2xs flex items-center justify-between">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Bookings &amp; Enquiries</p>
+                <p id="kpi-bk" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">4</p>
+                <span class="inline-flex items-center gap-1 text-[11px] font-bold text-brandOrangeDark mt-1"><i class="fa-solid fa-clock"></i> <span id="kpi-pending">1</span> pending review</span>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-orange-100 text-brandOrange flex items-center justify-center text-xl">
+                <i class="fa-solid fa-calendar-check"></i>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-2xs flex items-center justify-between">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Active Tour Packages</p>
+                <p id="kpi-pkg" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">6</p>
+                <span class="text-[11px] font-semibold text-slate-500 mt-1 block">Domestic &amp; International</span>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-brandSkyLight text-brandSkyDark flex items-center justify-center text-xl">
+                <i class="fa-solid fa-earth-americas"></i>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-2xs flex items-center justify-between">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Registered Travellers</p>
+                <p id="kpi-usr" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">4</p>
+                <span class="text-[11px] font-bold text-emerald-600 mt-1 block">Verified accounts</span>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-user-check"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-2xs overflow-x-auto">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-extrabold text-base sm:text-lg text-slate-900">Recent Customer Bookings &amp; Enquiries</h2>
+              <button type="button" onclick="navAdmin('bookings')" class="text-xs font-bold text-brandOrange hover:underline cursor-pointer">Manage All</button>
+            </div>
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="border-b border-slate-200 text-slate-500">
+                <tr>
+                  <th class="py-3">Ref ID</th>
+                  <th class="py-3">Customer</th>
+                  <th class="py-3">Package</th>
+                  <th class="py-3">Travel Date</th>
+                  <th class="py-3">Total</th>
+                  <th class="py-3">Status</th>
+                </tr>
+              </thead>
+              <tbody id="ov-recent-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION 2: MANAGE TOUR PACKAGES ==================== -->
+        <section id="sec-packages" class="hidden space-y-6">
+          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3 flex-1">
+              <div class="relative flex-1 min-w-[200px] max-w-sm">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                <input id="pkg-search" type="text" oninput="renderPackagesAdmin()" placeholder="Search packages..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-surfaceSoft border border-slate-200 text-sm" />
+              </div>
+              <select id="pkg-type-filter" onchange="renderPackagesAdmin()" class="px-3.5 py-2.5 rounded-xl bg-surfaceSoft border border-slate-200 text-xs sm:text-sm font-bold text-slate-700">
+                <option value="all">All Regions</option>
+                <option value="Domestic">Domestic</option>
+                <option value="International">International</option>
+              </select>
+            </div>
+            <button type="button" onclick="openPkgModal()" class="inline-flex items-center gap-2 bg-brandSky hover:bg-brandSkyDark text-white text-xs sm:text-sm font-extrabold px-5 py-2.5 rounded-xl transition cursor-pointer">
+              <i class="fa-solid fa-plus"></i> Add New Package
+            </button>
+          </div>
+
+          <div id="admin-pkg-cards" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- ==================== SECTION 3: BOOKINGS & ENQUIRIES ==================== -->
+        <section id="sec-bookings" class="hidden space-y-6">
+          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3 flex-1">
+              <div class="relative flex-1 min-w-[200px] max-w-sm">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                <input id="bk-search" type="text" oninput="renderBookingsAdmin()" placeholder="Search customer, ref ID or package..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-surfaceSoft border border-slate-200 text-sm" />
+              </div>
+              <select id="bk-status-filter" onchange="renderBookingsAdmin()" class="px-3.5 py-2.5 rounded-xl bg-surfaceSoft border border-slate-200 text-xs sm:text-sm font-bold text-slate-700">
+                <option value="all">All Statuses</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Pending">Pending</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-2xs overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="border-b border-slate-200 text-slate-500">
+                <tr>
+                  <th class="py-3">Ref ID</th>
+                  <th class="py-3">Customer Details</th>
+                  <th class="py-3">Selected Package</th>
+                  <th class="py-3">Date &amp; Pax</th>
+                  <th class="py-3">Total Amount</th>
+                  <th class="py-3">Status</th>
+                  <th class="py-3 text-right">Quick Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-bk-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION 4: REGISTERED USERS ==================== -->
+        <section id="sec-users" class="hidden space-y-6">
+          <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-2xs overflow-x-auto">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <h2 class="font-extrabold text-lg text-slate-900">Registered Travellers &amp; Staff</h2>
+                <p class="text-xs text-slate-500">View registered website accounts and manage access roles</p>
+              </div>
+            </div>
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="border-b border-slate-200 text-slate-500">
+                <tr>
+                  <th class="py-3">User</th>
+                  <th class="py-3">Email</th>
+                  <th class="py-3">Phone / WhatsApp</th>
+                  <th class="py-3">Joined</th>
+                  <th class="py-3">Role</th>
+                </tr>
+              </thead>
+              <tbody id="admin-usr-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION 5: OFFERS & DISCOUNTS ==================== -->
+        <section id="sec-offers" class="hidden grid lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-4 bg-white p-6 rounded-3xl border border-slate-200/80 shadow-2xs">
+            <h2 class="font-extrabold text-lg text-slate-900 mb-1">Create New Promo Code</h2>
+            <p class="text-xs text-slate-500 mb-4">Add instant discounts for homepage &amp; checkout</p>
+            <form id="offer-form" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Promo Code *</label>
+                <input id="of-code" type="text" required placeholder="e.g. FESTIVE15" class="w-full px-3.5 py-2.5 rounded-xl bg-surfaceSoft border border-slate-200 text-sm uppercase font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Discount Percentage (%) *</label>
+                <input id="of-pct" type="number" min="1" max="60" required placeholder="e.g. 15" class="w-full px-3.5 py-2.5 rounded-xl bg-surfaceSoft border border-slate-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Description *</label>
+                <input id="of-desc" type="text" required placeholder="Flat 15% OFF on family packages" class="w-full px-3.5 py-2.5 rounded-xl bg-surfaceSoft border border-slate-200 text-sm" />
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-extrabold text-sm transition cursor-pointer">
+                Publish Promo Offer
+              </button>
+            </form>
+          </div>
+
+          <div id="admin-offers-grid" class="lg:col-span-8 grid sm:grid-cols-2 gap-4"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== ADD / EDIT PACKAGE MODAL ==================== -->
+  <div id="pkg-modal-bg" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 id="pm-heading" class="text-xl font-extrabold text-slate-900">Add New Travel Package</h3>
+        <button type="button" onclick="closePkgModal()" class="w-8 h-8 rounded-full bg-surfaceSoft flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="pkg-modal-form" class="mt-4 space-y-3.5">
+        <input id="pm-id" type="hidden" />
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Package Name *</label>
+          <input id="pm-title" type="text" required placeholder="e.g. Statue of Unity & Royal Gujarat" class="w-full px-3.5 py-2.5 rounded-xl bg-surfaceSoft border border-slate-200 text-sm" />
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Destination *</label>
+            <input id="pm-dest" type="text" required placeholder="e.g. Kevadia, Gujarat" class="w-full px-3.5 py-2.5 rounded-xl bg-surfaceSoft border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Duration (Days) *</label>
+            <input id="pm-days" type="number" min="1" max="30" required placeholder="4" class="w-full px-3.5 py-2.5 rounded-xl bg-surfaceSoft border border-slate-200 text-sm" />
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Price (INR) *</label>
+            <input id="pm-price" type="number" min="1000" required placeholder="14999" class="w-full px-3.5 py-2.5 rounded-xl bg-surfaceSoft border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Region</label>
+            <select id="pm-type" class="w-full px-3 py-2.5 rounded-xl bg-surfaceSoft border border-slate-200 text-xs font-bold">
+              <option value="Domestic">Domestic</option>
+              <option value="International">International</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Style</label>
+            <select id="pm-cat" class="w-full px-3 py-2.5 rounded-xl bg-surfaceSoft border border-slate-200 text-xs font-bold">
+              <option value="Family">Family</option>
+              <option value="Honeymoon">Honeymoon</option>
+              <option value="Adventure">Adventure</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Cover Image URL</label>
+          <input id="pm-img" type="url" placeholder="https://images.unsplash.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-surfaceSoft border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Short Highlights *</label>
+          <textarea id="pm-desc" rows="2" required placeholder="Key attractions, hotel tier & inclusions..." class="w-full px-3.5 py-2 rounded-xl bg-surfaceSoft border border-slate-200 text-sm"></textarea>
+        </div>
+
+        <div class="flex gap-2.5 pt-2">
+          <button type="submit" class="flex-1 py-3 rounded-xl bg-brandOrange hover:bg-brandOrangeDark text-white font-extrabold text-sm cursor-pointer">
+            Save Travel Package
+          </button>
+          <button type="button" onclick="closePkgModal()" class="px-4 py-3 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm cursor-pointer">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Google Sheets Connection Modal -->
+  <div id="adm-sheet-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900"><i class="fa-solid fa-table text-emerald-600 mr-2"></i>Google Sheets Apps Script URL</h3>
+        <button type="button" onclick="closeSheetModalAdmin()" class="w-8 h-8 rounded-full bg-surfaceSoft flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Enter your Google Apps Script Web App URL (<code class="bg-slate-100 px-1.5 py-0.5 rounded">https://script.google.com/macros/s/.../exec</code>). Every package edit, booking status change, user role update, and promo code will save directly to your Google Sheet.
+      </p>
+      <form id="adm-sheet-form" class="space-y-3">
+        <input id="adm-sheet-input" type="url" required placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-4 py-3 rounded-xl bg-surfaceSoft border border-slate-200 text-xs sm:text-sm font-mono" />
+        <div class="flex gap-2">
+          <button type="submit" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm cursor-pointer">
+            Connect &amp; Sync Sheet
+          </button>
+          <button type="button" onclick="disconnectAdminSheet()" class="px-4 py-3 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs cursor-pointer">
+            Disconnect
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ==================== ADMIN AUTH GATE ====================
+    const ADMIN_MASTER_PASS = 'Chiramay@2026';
+
+    function checkAdminSession() {
+      const session = JSON.parse(sessionStorage.getItem('chiramay_admin_auth') || 'null');
+      const gate = document.getElementById('admin-login-gate');
+      if (session && session.email) {
+        gate?.classList.add('hidden');
+        const lbl = document.getElementById('adm-logged-name');
+        if (lbl) lbl.textContent = session.name || 'Chiramay Admin';
+      } else {
+        gate?.classList.remove('hidden');
+      }
+    }
+
+    function logoutAdminGate() {
+      sessionStorage.removeItem('chiramay_admin_auth');
+      checkAdminSession();
+      toast('Admin logged out');
+    }
+
+    document.getElementById('admin-gate-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('gate-email').value.trim().toLowerCase();
+      const pass = document.getElementById('gate-pass').value;
+      const errBox = document.getElementById('gate-error');
+
+      const matchedAdmin = adminUsers.find(
+        u => u.email.toLowerCase() === email && String(u.role).toLowerCase() === 'admin'
+      );
+
+      if ((email === 'admin@chiramayholidays.in' || matchedAdmin) && pass === ADMIN_MASTER_PASS) {
+        errBox?.classList.add('hidden');
+        sessionStorage.setItem('chiramay_admin_auth', JSON.stringify({
+          email,
+          name: matchedAdmin ? matchedAdmin.name : 'Chiramay Admin'
+        }));
+        checkAdminSession();
+        toast('Admin unlocked successfully!');
+      } else {
+        if (errBox) {
+          errBox.textContent = 'Invalid Admin Email or Password. Only users with "Admin" role in Google Sheet can sign in.';
+          errBox.classList.remove('hidden');
+        }
+      }
+    });
+
+    // ==================== GOOGLE SHEETS DB SYNC ====================
+    const DEFAULT_ADMIN_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzB4xWoI5WkzA7uIp9om-QUFheAjw3tjprSzGKMHe-AL3vhUlo7SIismk8uA4SEupxU/exec';
+    let ADMIN_SHEET_URL = localStorage.getItem('chiramay_sheet_api_url') || DEFAULT_ADMIN_SHEET_URL;
+
+    function updateAdminSheetIndicator() {
+      const dot = document.getElementById('adm-sheet-dot');
+      if (!dot) return;
+      dot.className = ADMIN_SHEET_URL
+        ? 'w-2 h-2 rounded-full bg-emerald-500'
+        : 'w-2 h-2 rounded-full bg-amber-500';
+    }
+
+    function openSheetModalAdmin() {
+      const inp = document.getElementById('adm-sheet-input');
+      if (inp) inp.value = ADMIN_SHEET_URL;
+      document.getElementById('adm-sheet-modal')?.classList.remove('hidden');
+    }
+
+    function closeSheetModalAdmin() {
+      document.getElementById('adm-sheet-modal')?.classList.add('hidden');
+    }
+
+    function disconnectAdminSheet() {
+      localStorage.removeItem('chiramay_sheet_api_url');
+      ADMIN_SHEET_URL = '';
+      updateAdminSheetIndicator();
+      closeSheetModalAdmin();
+      toast('Disconnected Google Sheet');
+    }
+
+    document.getElementById('adm-sheet-modal')?.addEventListener('click', closeSheetModalAdmin);
+
+    document.getElementById('adm-sheet-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      ADMIN_SHEET_URL = document.getElementById('adm-sheet-input').value.trim();
+      localStorage.setItem('chiramay_sheet_api_url', ADMIN_SHEET_URL);
+      closeSheetModalAdmin();
+      await syncAdminFromSheet(true);
+    });
+
+    async function postAdminSheet(action, payload) {
+      if (!ADMIN_SHEET_URL) return null;
+      try {
+        const res = await fetch(ADMIN_SHEET_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, payload })
+        });
+        return await res.json();
+      } catch (err) {
+        console.warn('Admin Sheet POST warning:', err);
+        return null;
+      }
+    }
+
+    async function syncAdminFromSheet(notify = false) {
+      updateAdminSheetIndicator();
+      if (!ADMIN_SHEET_URL) return;
+      try {
+        const res = await fetch(`${ADMIN_SHEET_URL}?t=${Date.now()}`);
+        const data = await res.json();
+        if (data && data.ok) {
+          if (Array.isArray(data.packages) && data.packages.length) {
+            adminPackages = data.packages.map(p => ({
+              ...p,
+              days: Number(p.days || 5),
+              price: Number(p.price || 15000),
+              rating: Number(p.rating || 4.9),
+              desc: p.shortDesc || p.desc || ''
+            }));
+          }
+          if (Array.isArray(data.bookings)) {
+            adminBookings = data.bookings.map(b => ({
+              id: b.id,
+              customer: b.name || b.customer || 'Guest',
+              phone: b.phone || '',
+              pkg: b.packageTitle || b.pkg || '',
+              date: b.date || '',
+              pax: Number(b.pax || 1),
+              total: Number(b.total || 0),
+              notes: b.notes || 'Standard itinerary',
+              status: b.status || 'Confirmed'
+            }));
+          }
+          if (Array.isArray(data.users) && data.users.length) {
+            adminUsers = data.users.map(u => ({
+              name: u.name,
+              email: u.email,
+              phone: u.phone,
+              joined: u.joined || '2026',
+              role: u.role || 'Traveler'
+            }));
+          }
+          if (Array.isArray(data.offers) && data.offers.length) {
+            adminOffers = data.offers.map(o => ({ ...o, pct: Number(o.pct || 10) }));
+          }
+          refreshAllAdmin();
+          if (notify) toast('Synced live data from Google Sheets!');
+        }
+      } catch (err) {
+        if (notify) toast('Failed to sync Google Sheet URL. Verify access is set to "Anyone".');
+      }
+    }
+
+    // ==================== ADMIN DATA STATE ====================
+    let adminPackages = [
+      {
+        id: 'pkg-sou',
+        title: 'Statue of Unity & Royal Gujarat',
+        destination: 'Kevadia, Gujarat',
+        days: 4,
+        price: 14999,
+        type: 'Domestic',
+        category: 'Family',
+        rating: 4.9,
+        image: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=800&q=80',
+        desc: 'SOU Viewing gallery, evening laser show, luxury tent city stay & Vadodara palace tour.'
+      },
+      {
+        id: 'pkg-kashmir',
+        title: 'Kashmir Paradise & Gulmarg Snow',
+        destination: 'Srinagar & Gulmarg, Kashmir',
+        days: 6,
+        price: 24500,
+        type: 'Domestic',
+        category: 'Honeymoon',
+        rating: 4.9,
+        image: 'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=800&q=80',
+        desc: 'Dal Lake cedar houseboat, Gulmarg Gondola ride, Pahalgam valleys & Shikara cruise.'
+      },
+      {
+        id: 'pkg-bali',
+        title: 'Bali Tropical Villa & Nusa Penida',
+        destination: 'Ubud & Seminyak, Bali',
+        days: 6,
+        price: 44999,
+        type: 'International',
+        category: 'Honeymoon',
+        rating: 4.8,
+        image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80',
+        desc: 'Private pool villa in Ubud, Nusa Penida island speedboat tour & Uluwatu sunset.'
+      },
+      {
+        id: 'pkg-europe',
+        title: 'Grand Europe: Paris, Swiss & Italy',
+        destination: 'France, Switzerland & Italy',
+        days: 10,
+        price: 169000,
+        type: 'International',
+        category: 'Family',
+        rating: 4.9,
+        image: 'https://images.unsplash.com/photo-1502602898669-a300c0cd0e5d?auto=format&fit=crop&w=800&q=80',
+        desc: 'Eiffel Tower 2nd level, Mt. Titlis Ice Flyer, Venice Gondola & Rome Colosseum.'
+      },
+      {
+        id: 'pkg-kerala',
+        title: 'Kerala Munnar Hills & Alleppey Houseboat',
+        destination: 'Munnar & Alleppey, Kerala',
+        days: 5,
+        price: 18500,
+        type: 'Domestic',
+        category: 'Family',
+        rating: 4.8,
+        image: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=80',
+        desc: 'Lush tea gardens, Eravikulam National Park, spice plantations & overnight houseboat.'
+      },
+      {
+        id: 'pkg-dubai',
+        title: 'Dubai & Abu Dhabi Skyline Adventure',
+        destination: 'Dubai & Abu Dhabi, UAE',
+        days: 5,
+        price: 39999,
+        type: 'International',
+        category: 'Adventure',
+        rating: 4.8,
+        image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80',
+        desc: 'Burj Khalifa 124th floor, 4x4 Desert Safari BBQ, Marina Dhow Cruise & Abu Dhabi tour.'
+      }
+    ];
+
+    let adminBookings = [
+      { id: 'BK-1041', customer: 'Rajesh Kulkarni', phone: '+91 98220 11111', pkg: 'Statue of Unity & Royal Gujarat', date: '2026-12-22', pax: 4, total: 53996, notes: 'Jain meals preferred', status: 'Confirmed' },
+      { id: 'BK-1042', customer: 'Ananya Patil', phone: '+91 98220 22222', pkg: 'Bali Tropical Villa & Nusa Penida', date: '2027-01-14', pax: 2, total: 79198, notes: 'Honeymoon decor', status: 'Pending' },
+      { id: 'BK-1043', customer: 'Dr. Meera Deshmukh', phone: '+91 98220 33333', pkg: 'Kashmir Paradise & Gulmarg Snow', date: '2027-02-05', pax: 4, total: 98000, notes: 'Heated room requested', status: 'Confirmed' },
+      { id: 'BK-1044', customer: 'Vikram Joshi', phone: '+91 98220 44444', pkg: 'Dubai & Abu Dhabi Skyline Adventure', date: '2027-01-28', pax: 3, total: 100000, notes: 'Need UAE visa assistance', status: 'Confirmed' }
+    ];
+
+    let adminUsers = [
+      { name: 'Rajesh Kulkarni', email: 'rajesh@example.com', phone: '+91 98220 11111', joined: '12 Oct 2026', role: 'Traveler' },
+      { name: 'Ananya Patil', email: 'ananya@example.com', phone: '+91 98220 22222', joined: '04 Nov 2026', role: 'Traveler' },
+      { name: 'Dr. Meera Deshmukh', email: 'meera.d@example.com', phone: '+91 98220 33333', joined: '19 Nov 2026', role: 'Traveler' },
+      { name: 'Chiramay Desk', email: 'admin@chiramayholidays.in', phone: '+91 98220 00000', joined: '01 Jan 2026', role: 'Admin' }
+    ];
+
+    let adminOffers = [
+      { code: 'CHIRAMAY10', pct: 10, desc: 'Flat 10% OFF on all Domestic Family Holidays' },
+      { code: 'FLYGLOBAL12', pct: 12, desc: '12% Early-Bird Discount on Bali, Dubai & Europe' },
+      { code: 'HONEYMOON15', pct: 15, desc: 'Special 15% Couple Savings on Honeymoon Packages' }
+    ];
+
+    function fmtINR(n) {
+      return '₹' + Math.round(n).toLocaleString('en-IN');
+    }
+
+    function toast(msg) {
+      const box = document.getElementById('adm-toast');
+      const txt = document.getElementById('adm-toast-msg');
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window.__admT);
+      window.__admT = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    // ==================== NAVIGATION ====================
+    const sectionTitles = {
+      overview: 'Dashboard Overview',
+      packages: 'Manage Tour Packages',
+      bookings: 'Customer Bookings & Enquiries',
+      users: 'Registered Users',
+      offers: 'Offers & Promo Codes'
+    };
+
+    function navAdmin(sec) {
+      ['overview', 'packages', 'bookings', 'users', 'offers'].forEach(s => {
+        document.getElementById(`sec-${s}`)?.classList.toggle('hidden', s !== sec);
+      });
+
+      document.querySelectorAll('.sb-link').forEach(btn => {
+        if (btn.dataset.nav === sec) {
+          btn.classList.add('bg-brandSky', 'text-white');
+          btn.classList.remove('text-slate-600', 'hover:bg-surfaceSoft');
+        } else {
+          btn.classList.remove('bg-brandSky', 'text-white');
+          btn.classList.add('text-slate-600', 'hover:bg-surfaceSoft');
+        }
+      });
+
+      const heading = document.getElementById('page-heading');
+      if (heading) heading.textContent = sectionTitles[sec] || 'Admin Dashboard';
+
+      closeSidebar();
+      refreshAllAdmin();
+    }
+
+    function closeSidebar() {
+      document.getElementById('sb-backdrop')?.classList.add('hidden');
+      document.getElementById('sidebar')?.classList.add('-translate-x-full');
+    }
+
+    document.getElementById('sb-open')?.addEventListener('click', () => {
+      document.getElementById('sb-backdrop')?.classList.remove('hidden');
+      document.getElementById('sidebar')?.classList.remove('-translate-x-full');
+    });
+    document.getElementById('sb-close')?.addEventListener('click', closeSidebar);
+    document.getElementById('sb-backdrop')?.addEventListener('click', closeSidebar);
+
+    // ==================== RENDER FUNCTIONS ====================
+    function refreshAllAdmin() {
+      const confirmedRev = adminBookings
+        .filter(b => b.status !== 'Cancelled')
+        .reduce((acc, b) => acc + b.total, 0);
+      const pendingCount = adminBookings.filter(b => b.status === 'Pending').length;
+
+      document.getElementById('kpi-rev').textContent = fmtINR(confirmedRev);
+      document.getElementById('kpi-bk').textContent = String(adminBookings.length);
+      document.getElementById('kpi-pending').textContent = String(pendingCount);
+      document.getElementById('kpi-pkg').textContent = String(adminPackages.length);
+      document.getElementById('kpi-usr').textContent = String(adminUsers.length);
+
+      document.getElementById('sb-pkg-badge').textContent = String(adminPackages.length);
+      document.getElementById('sb-bk-badge').textContent = String(adminBookings.length);
+      document.getElementById('sb-usr-badge').textContent = String(adminUsers.length);
+      document.getElementById('sb-off-badge').textContent = String(adminOffers.length);
+
+      renderOverviewRecent();
+      renderPackagesAdmin();
+      renderBookingsAdmin();
+      renderUsersAdmin();
+      renderOffersAdmin();
+    }
+
+    function statusBadge(status) {
+      if (status === 'Confirmed') return 'bg-emerald-100 text-emerald-700';
+      if (status === 'Pending') return 'bg-amber-100 text-amber-800';
+      return 'bg-rose-100 text-rose-700';
+    }
+
+    function renderOverviewRecent() {
+      const tbody = document.getElementById('ov-recent-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = adminBookings.slice(0, 4).map(b => `
+        <tr>
+          <td class="py-3 font-mono font-bold text-brandSkyDark">${b.id}</td>
+          <td class="py-3 font-bold text-slate-900">${b.customer}</td>
+          <td class="py-3 text-slate-600">${b.pkg}</td>
+          <td class="py-3 text-slate-600">${b.date}</td>
+          <td class="py-3 font-extrabold text-slate-900">${fmtINR(b.total)}</td>
+          <td class="py-3"><span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${statusBadge(b.status)}">${b.status}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderPackagesAdmin() {
+      const grid = document.getElementById('admin-pkg-cards');
+      if (!grid) return;
+      const q = (document.getElementById('pkg-search')?.value || '').trim().toLowerCase();
+      const region = document.getElementById('pkg-type-filter')?.value || 'all';
+
+      const list = adminPackages.filter(p => {
+        const okQ = !q || p.title.toLowerCase().includes(q) || p.destination.toLowerCase().includes(q);
+        const okR = region === 'all' || p.type === region;
+        return okQ && okR;
+      });
+
+      grid.innerHTML = list.map(p => `
+        <article class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-2xs flex flex-col justify-between">
+          <div>
+            <div class="relative h-44 bg-slate-200">
+              <img src="${p.image}" onerror="this.src='https://placehold.co/800x500/0284C7/FFFFFF?text=Chiramay+Holidays'" alt="${p.title}" class="w-full h-full object-cover" />
+              <span class="absolute top-3 left-3 bg-brandSky text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full">${p.type}</span>
+              <span class="absolute top-3 right-3 bg-white/95 text-slate-900 text-[11px] font-extrabold px-2.5 py-1 rounded-full">${p.days}D / ${Math.max(1, p.days - 1)}N</span>
+            </div>
+            <div class="p-5">
+              <p class="text-xs font-bold text-brandOrangeDark">${p.destination} • ${p.category}</p>
+              <h3 class="font-extrabold text-base sm:text-lg text-slate-900 mt-1">${p.title}</h3>
+              <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">${p.desc}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-lg font-extrabold text-brandSkyDark">${fmtINR(p.price)}</span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="openPkgModal('${p.id}')" class="px-3 py-1.5 rounded-xl bg-brandSkyLight text-brandSkyDark hover:bg-brandSky hover:text-white text-xs font-bold transition cursor-pointer">
+                <i class="fa-solid fa-pen mr-1"></i>Edit
+              </button>
+              <button type="button" onclick="deletePkgAdmin('${p.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white text-xs font-bold transition cursor-pointer">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderBookingsAdmin() {
+      const tbody = document.getElementById('admin-bk-tbody');
+      if (!tbody) return;
+      const q = (document.getElementById('bk-search')?.value || '').trim().toLowerCase();
+      const st = document.getElementById('bk-status-filter')?.value || 'all';
+
+      const list = adminBookings.filter(b => {
+        const okQ = !q || b.customer.toLowerCase().includes(q) || b.id.toLowerCase().includes(q) || b.pkg.toLowerCase().includes(q);
+        const okS = st === 'all' || b.status === st;
+        return okQ && okS;
+      });
+
+      tbody.innerHTML = list.map(b => `
+        <tr>
+          <td class="py-3.5 font-mono font-bold text-brandSkyDark">${b.id}</td>
+          <td class="py-3.5">
+            <p class="font-bold text-slate-900">${b.customer}</p>
+            <p class="text-[11px] text-slate-500">${b.phone} • ${b.notes}</p>
+          </td>
+          <td class="py-3.5 font-semibold text-slate-700">${b.pkg}</td>
+          <td class="py-3.5 text-slate-600">${b.date} <span class="block text-[11px] text-slate-400">${b.pax} Travellers</span></td>
+          <td class="py-3.5 font-extrabold text-slate-900">${fmtINR(b.total)}</td>
+          <td class="py-3.5">
+            <select onchange="changeBkStatus('${b.id}', this.value)" class="px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-extrabold ${statusBadge(b.status)}">
+              <option value="Confirmed" ${b.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+              <option value="Pending" ${b.status === 'Pending' ? 'selected' : ''}>Pending</option>
+              <option value="Cancelled" ${b.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+            </select>
+          </td>
+          <td class="py-3.5 text-right">
+            <a href="https://wa.me/${b.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hello ' + b.customer + ', regarding your Chiramay Holidays booking ' + b.id)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white text-xs font-bold transition">
+              <i class="fa-brands fa-whatsapp"></i> WhatsApp
+            </a>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderUsersAdmin() {
+      const tbody = document.getElementById('admin-usr-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = adminUsers.map((u, idx) => `
+        <tr>
+          <td class="py-3.5 font-bold text-slate-900">${u.name}</td>
+          <td class="py-3.5 text-slate-600">${u.email}</td>
+          <td class="py-3.5 text-slate-600">${u.phone}</td>
+          <td class="py-3.5 text-slate-500">${u.joined}</td>
+          <td class="py-3.5">
+            <select onchange="changeUserRole(${idx}, this.value)" class="px-2.5 py-1 rounded-xl bg-brandSkyLight text-brandSkyDark text-xs font-extrabold">
+              <option ${u.role === 'Traveler' ? 'selected' : ''}>Traveler</option>
+              <option ${u.role === 'Admin' ? 'selected' : ''}>Admin</option>
+            </select>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderOffersAdmin() {
+      const grid = document.getElementById('admin-offers-grid');
+      if (!grid) return;
+      grid.innerHTML = adminOffers.map((o, idx) => `
+        <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-2xs flex items-start justify-between gap-3">
+          <div>
+            <span class="inline-block font-mono text-xs font-extrabold bg-brandSkyLight text-brandSkyDark px-3 py-1 rounded-lg">${o.code}</span>
+            <span class="ml-2 text-xs font-extrabold text-brandOrangeDark">${o.pct}% OFF</span>
+            <p class="text-sm font-bold text-slate-800 mt-2.5">${o.desc}</p>
+          </div>
+          <button type="button" onclick="deleteOfferAdmin(${idx})" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white flex items-center justify-center transition cursor-pointer shrink-0">
+            <i class="fa-solid fa-trash text-xs"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // ==================== CRUD ACTIONS ====================
+    function openPkgModal(id = '') {
+      const modal = document.getElementById('pkg-modal-bg');
+      const form = document.getElementById('pkg-modal-form');
+      form?.reset();
+      document.getElementById('pm-id').value = id;
+
+      if (id) {
+        const p = adminPackages.find(x => x.id === id);
+        if (p) {
+          document.getElementById('pm-heading').textContent = 'Edit Travel Package';
+          document.getElementById('pm-title').value = p.title;
+          document.getElementById('pm-dest').value = p.destination;
+          document.getElementById('pm-days').value = p.days;
+          document.getElementById('pm-price').value = p.price;
+          document.getElementById('pm-type').value = p.type;
+          document.getElementById('pm-cat').value = p.category;
+          document.getElementById('pm-img').value = p.image;
+          document.getElementById('pm-desc').value = p.desc;
+        }
+      } else {
+        document.getElementById('pm-heading').textContent = 'Add New Travel Package';
+      }
+
+      modal?.classList.remove('hidden');
+    }
+
+    function closePkgModal() {
+      document.getElementById('pkg-modal-bg')?.classList.add('hidden');
+    }
+
+    document.getElementById('pkg-modal-bg')?.addEventListener('click', closePkgModal);
+
+    document.getElementById('pkg-modal-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('pm-id').value;
+      const item = {
+        id: id || 'pkg-' + Date.now(),
+        title: document.getElementById('pm-title').value.trim(),
+        destination: document.getElementById('pm-dest').value.trim(),
+        days: parseInt(document.getElementById('pm-days').value || '5', 10),
+        price: parseInt(document.getElementById('pm-price').value || '15000', 10),
+        type: document.getElementById('pm-type').value,
+        category: document.getElementById('pm-cat').value,
+        rating: 4.9,
+        image: document.getElementById('pm-img').value.trim() || 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
+        desc: document.getElementById('pm-desc').value.trim()
+      };
+
+      if (id) {
+        const idx = adminPackages.findIndex(p => p.id === id);
+        if (idx !== -1) adminPackages[idx] = item;
+        toast('Package updated in Google Sheet!');
+      } else {
+        adminPackages.unshift(item);
+        toast('New package saved to Google Sheet!');
+      }
+      postAdminSheet('savePackage', { ...item, shortDesc: item.desc });
+
+      closePkgModal();
+      refreshAllAdmin();
+    });
+
+    function deletePkgAdmin(id) {
+      adminPackages = adminPackages.filter(p => p.id !== id);
+      postAdminSheet('deletePackage', { id });
+      refreshAllAdmin();
+      toast('Package removed');
+    }
+
+    function changeBkStatus(id, status) {
+      const b = adminBookings.find(x => x.id === id);
+      if (b) {
+        b.status = status;
+        postAdminSheet('updateBookingStatus', { id, status });
+        refreshAllAdmin();
+        toast(`Booking ${id} updated to ${status}`);
+      }
+    }
+
+    function changeUserRole(idx, role) {
+      if (adminUsers[idx]) {
+        adminUsers[idx].role = role;
+        postAdminSheet('updateUserRole', { email: adminUsers[idx].email, role });
+        toast(`${adminUsers[idx].name} role changed to ${role}`);
+      }
+    }
+
+    document.getElementById('offer-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const offerObj = {
+        code: document.getElementById('of-code').value.trim().toUpperCase(),
+        pct: parseInt(document.getElementById('of-pct').value || '10', 10),
+        desc: document.getElementById('of-desc').value.trim()
+      };
+      adminOffers.unshift(offerObj);
+      postAdminSheet('addOffer', offerObj);
+      e.target.reset();
+      refreshAllAdmin();
+      toast('Promo offer published to Google Sheet!');
+    });
+
+    function deleteOfferAdmin(idx) {
+      const removed = adminOffers[idx];
+      adminOffers.splice(idx, 1);
+      if (removed) postAdminSheet('deleteOffer', { code: removed.code });
+      refreshAllAdmin();
+      toast('Promo offer removed');
+    }
+
+    // Initialize Admin Dashboard & Sync Google Sheet
+    checkAdminSession();
+    refreshAllAdmin();
+    syncAdminFromSheet(false);
+  </script>
+</body>
+</html>
